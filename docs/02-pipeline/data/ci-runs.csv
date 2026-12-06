@@ -1,0 +1,46 @@
+label,run_id,attempt,job,step,seconds
+Базовая линия,47621676282,1,*,*,53.0
+Базовая линия,47621676282,1,pipeline,*,53.0
+Базовая линия,47621676282,1,pipeline,Checkout,1.0
+Базовая линия,47621676282,1,pipeline,Set up PHP,3.0
+Базовая линия,47621676282,1,pipeline,Install dependencies,6.0
+Базовая линия,47621676282,1,pipeline,Lint and format,1.0
+Базовая линия,47621676282,1,pipeline,Unit tests,0.0
+Базовая линия,47621676282,1,pipeline,Build Docker image,39.0
+Базовая линия,47621676282,1,pipeline,Post Checkout,0.0
+Базовая линия,47621676282,2,*,*,53.0
+Базовая линия,47621676282,2,pipeline,*,53.0
+Базовая линия,47621676282,2,pipeline,Checkout,1.0
+Базовая линия,47621676282,2,pipeline,Set up PHP,3.0
+Базовая линия,47621676282,2,pipeline,Install dependencies,4.0
+Базовая линия,47621676282,2,pipeline,Lint and format,1.0
+Базовая линия,47621676282,2,pipeline,Unit tests,1.0
+Базовая линия,47621676282,2,pipeline,Build Docker image,41.0
+Базовая линия,47621676282,2,pipeline,Post Checkout,0.0
+Базовая линия,47621676282,3,*,*,49.0
+Базовая линия,47621676282,3,pipeline,*,49.0
+Базовая линия,47621676282,3,pipeline,Checkout,1.0
+Базовая линия,47621676282,3,pipeline,Set up PHP,3.0
+Базовая линия,47621676282,3,pipeline,Install dependencies,5.0
+Базовая линия,47621676282,3,pipeline,Lint and format,0.0
+Базовая линия,47621676282,3,pipeline,Unit tests,1.0
+Базовая линия,47621676282,3,pipeline,Build Docker image,36.0
+Базовая линия,47621676282,3,pipeline,Post Checkout,0.0
+Базовая линия,47621676282,4,*,*,60.0
+Базовая линия,47621676282,4,pipeline,*,60.0
+Базовая линия,47621676282,4,pipeline,Checkout,1.0
+Базовая линия,47621676282,4,pipeline,Set up PHP,4.0
+Базовая линия,47621676282,4,pipeline,Install dependencies,6.0
+Базовая линия,47621676282,4,pipeline,Lint and format,1.0
+Базовая линия,47621676282,4,pipeline,Unit tests,0.0
+Базовая линия,47621676282,4,pipeline,Build Docker image,44.0
+Базовая линия,47621676282,4,pipeline,Post Checkout,0.0
+Базовая линия,47621676282,5,*,*,47.0
+Базовая линия,47621676282,5,pipeline,*,47.0
+Базовая линия,47621676282,5,pipeline,Checkout,1.0
+Базовая линия,47621676282,5,pipeline,Set up PHP,3.0
+Базовая линия,47621676282,5,pipeline,Install dependencies,5.0
+Базовая линия,47621676282,5,pipeline,Lint and format,1.0
+Базовая линия,47621676282,5,pipeline,Unit tests,0.0
+Базовая линия,47621676282,5,pipeline,Build Docker image,34.0
+Базовая линия,47621676282,5,pipeline,Post Checkout,0.0
