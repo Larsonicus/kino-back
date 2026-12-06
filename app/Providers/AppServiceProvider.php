@@ -2,10 +2,9 @@
 
 namespace App\Providers;
 
+use Illuminate\Http\Resources\Json\JsonResource;
 use Illuminate\Support\ServiceProvider;
 use Spatie\Permission\PermissionServiceProvider;
-use Illuminate\Http\Resources\Json\JsonResource;
-
 
 class AppServiceProvider extends ServiceProvider
 {

@@ -31,7 +31,7 @@ class PartialCityDto
     {
         return array_filter([
             'name' => $this->name,
-            'lat'  => $this->lat,
+            'lat' => $this->lat,
             'long' => $this->long,
         ], static fn ($v) => $v !== null);
     }

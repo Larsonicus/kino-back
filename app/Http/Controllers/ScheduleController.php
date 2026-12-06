@@ -2,10 +2,10 @@
 
 namespace App\Http\Controllers;
 
-use Illuminate\Http\Request;
-use App\Models\Schedule;
-use App\Http\Resources\ScheduleResource;
 use App\Dto\GetSchedulesDto;
+use App\Http\Resources\ScheduleResource;
+use App\Models\Schedule;
+use Illuminate\Http\Request;
 
 class ScheduleController extends Controller
 {
@@ -18,27 +18,26 @@ class ScheduleController extends Controller
             'movie',
             'cinemaSchedules.cinema.city',
             'cinemaSchedules.hallSchedules.hall',
-            'cinemaSchedules.hallSchedules.sessions.reservedSeats'
+            'cinemaSchedules.hallSchedules.sessions.reservedSeats',
         ])
-        ->whereDate('date', $dto->date)
-        ->get()
-        ->map(function($schedule) use ($cityId) {
-            $schedule->setRelation('cinemaSchedules',
-                $schedule->cinemaSchedules->filter(function($cinemaSchedule) use ($cityId) {
-                    return $cinemaSchedule->cinema->city_id == $cityId
-                        && $cinemaSchedule->hallSchedules->isNotEmpty();
-                })
-            );
+            ->whereDate('date', $dto->date)
+            ->get()
+            ->map(function ($schedule) use ($cityId) {
+                $schedule->setRelation('cinemaSchedules',
+                    $schedule->cinemaSchedules->filter(function ($cinemaSchedule) use ($cityId) {
+                        return $cinemaSchedule->cinema->city_id == $cityId
+                            && $cinemaSchedule->hallSchedules->isNotEmpty();
+                    })
+                );
 
-            return $schedule;
-        })
-        ->filter(function($schedule) {
-            return $schedule->cinemaSchedules->isNotEmpty();
-        });
+                return $schedule;
+            })
+            ->filter(function ($schedule) {
+                return $schedule->cinemaSchedules->isNotEmpty();
+            });
 
         return ScheduleResource::collection($schedules);
     }
-
 
     public function store(Request $request)
     {
@@ -55,6 +54,7 @@ class ScheduleController extends Controller
     public function show($id)
     {
         $schedule = Schedule::findOrFail($id);
+
         return response()->json($schedule);
     }
 

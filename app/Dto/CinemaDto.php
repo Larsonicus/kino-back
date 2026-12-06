@@ -29,7 +29,7 @@ class CinemaDto
             'name' => 'required|string|max:255',
         ]);
 
-        $workingHours = $data['startTime'] . ' - ' . $data['endTime'];
+        $workingHours = $data['startTime'].' - '.$data['endTime'];
 
         return new self(
             address: $data['address'],

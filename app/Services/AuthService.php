@@ -2,9 +2,9 @@
 
 namespace App\Services;
 
+use App\Dto\AuthResponseDto;
 use App\Dto\LoginDto;
 use App\Dto\RegisterDto;
-use App\Dto\AuthResponseDto;
 use App\Models\User;
 use Illuminate\Support\Facades\Hash;
 
@@ -14,7 +14,7 @@ class AuthService
     {
         $user = User::where('name', $dto->name)->first();
 
-        if (!$user || !Hash::check($dto->password, $user->password)) {
+        if (! $user || ! Hash::check($dto->password, $user->password)) {
             return null;
         }
 

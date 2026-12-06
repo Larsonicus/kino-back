@@ -2,13 +2,12 @@
 
 namespace App\Http\Controllers;
 
-use App\Models\Hall;
-use Illuminate\Http\Request;
-use Illuminate\Support\Facades\DB;
-use App\Http\Resources\HallResource;
+use App\Dto\GetHallsDto;
 use App\Dto\HallDto;
 use App\Dto\PartialHallDto;
-use App\Dto\GetHallsDto;
+use App\Http\Resources\HallResource;
+use App\Models\Hall;
+use Illuminate\Http\Request;
 
 class HallController extends Controller
 {
@@ -17,6 +16,7 @@ class HallController extends Controller
         $dto = GetHallsDto::fromRequest($request);
 
         $halls = $dto->cinemaId !== null ? Hall::where('cinema_id', $dto->cinemaId)->get() : Hall::all();
+
         return HallResource::collection($halls);
     }
 
@@ -24,7 +24,7 @@ class HallController extends Controller
     {
         $hall = Hall::find($id);
 
-        if (!$hall) {
+        if (! $hall) {
             return response()->json(['message' => 'Hall not found'], 404);
         }
 
@@ -34,7 +34,6 @@ class HallController extends Controller
     public function store(Request $request)
     {
         $dto = HallDto::fromRequest($request);
-
 
         $seats = [];
         for ($row = 1; $row <= $dto->rowNumber; $row++) {
@@ -50,7 +49,7 @@ class HallController extends Controller
         $hall = Hall::create($dto->toArray());
         $hall->seats()->createMany($seats);
 
-        return new HallResource($hall);;
+        return new HallResource($hall);
     }
 
     public function update(Request $request, int $id)
@@ -72,7 +71,7 @@ class HallController extends Controller
 
             for ($row = 1; $row <= $newRows; $row++) {
                 for ($col = 1; $col <= $newCols; $col++) {
-                    if (!$hall->seats()->where(['row' => $row, 'col' => $col])->exists()) {
+                    if (! $hall->seats()->where(['row' => $row, 'col' => $col])->exists()) {
                         $newSeats[] = [
                             'row' => $row,
                             'col' => $col,
@@ -82,14 +81,13 @@ class HallController extends Controller
                 }
             }
 
-            if (!empty($newSeats)) {
+            if (! empty($newSeats)) {
                 $hall->seats()->createMany($newSeats);
             }
         }
 
         return new HallResource($hall);
     }
-
 
     public function destroy($id)
     {

@@ -29,9 +29,8 @@ class PartialCinemaDto
             'name' => 'sometimes|string|max:255',
         ]);
 
-        $workingHours ;
         if (isset($data['startTime'], $data['endTime'])) {
-            $workingHours = $data['startTime'] . ' - ' . $data['endTime'];
+            $workingHours = $data['startTime'].' - '.$data['endTime'];
         }
 
         return new self(
@@ -55,6 +54,6 @@ class PartialCinemaDto
             'contact_number' => $this->contactNumber,
             'working_hours' => $this->workingHours,
             'name' => $this->name,
-        ], fn($value) => $value !== null);
+        ], fn ($value) => $value !== null);
     }
 }

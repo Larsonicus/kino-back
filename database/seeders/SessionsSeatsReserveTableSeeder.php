@@ -2,10 +2,9 @@
 
 namespace Database\Seeders;
 
-use Illuminate\Database\Seeder;
 use App\Models\HallSession;
 use App\Models\Seat;
-use Illuminate\Support\Facades\DB;
+use Illuminate\Database\Seeder;
 
 class SessionsSeatsReserveTableSeeder extends Seeder
 {

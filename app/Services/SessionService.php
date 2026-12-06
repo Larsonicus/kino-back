@@ -1,8 +1,8 @@
 <?php
+
 namespace App\Services;
 
 use App\Models\HallSession;
-use App\Models\Seat;
 
 class SessionService
 {
@@ -10,7 +10,6 @@ class SessionService
     {
         return HallSession::with('reservedSeats')->findOrFail($sessionId);
     }
-
 
     public function getAllSessionsWithSeatsStatus()
     {

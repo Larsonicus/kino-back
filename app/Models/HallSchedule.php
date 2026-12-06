@@ -8,7 +8,7 @@ class HallSchedule extends Model
 {
     protected $fillable = [
         'hall_id',
-        'cinema_schedule_id'
+        'cinema_schedule_id',
     ];
 
     public function hall()

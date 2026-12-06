@@ -15,6 +15,7 @@ class CinemaScheduleController extends Controller
     public function show($id)
     {
         $schedule = CinemaSchedule::findOrFail($id);
+
         return $schedule;
     }
 

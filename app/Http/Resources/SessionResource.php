@@ -2,8 +2,8 @@
 
 namespace App\Http\Resources;
 
-use Illuminate\Http\Resources\Json\JsonResource;
 use App\Models\Seat;
+use Illuminate\Http\Resources\Json\JsonResource;
 
 class SessionResource extends JsonResource
 {
@@ -13,8 +13,9 @@ class SessionResource extends JsonResource
 
         $reservedSeatIds = $this->reservedSeats ? $this->reservedSeats->pluck('id')->toArray() : [];
 
-        $seatsWithReservation = $allSeats->map(function($seat) use ($reservedSeatIds) {
+        $seatsWithReservation = $allSeats->map(function ($seat) use ($reservedSeatIds) {
             $seat->isReserved = in_array($seat->id, $reservedSeatIds);
+
             return $seat;
         });
 

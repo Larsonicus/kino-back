@@ -3,10 +3,6 @@
 namespace App\Http\Resources;
 
 use Illuminate\Http\Resources\Json\JsonResource;
-use App\Http\Resources\MovieResource;
-use App\Http\Resources\HallResource;
-use App\Http\Resources\SessionResource;
-use App\Http\Resources\SessionSeatResource;
 
 class OrderResource extends JsonResource
 {
@@ -27,8 +23,9 @@ class OrderResource extends JsonResource
                 return new SessionResource($this->session);
             }),
 
-            'listSeat' => $this->reservedSeats->map(function($reserve) {
+            'listSeat' => $this->reservedSeats->map(function ($reserve) {
                 $seat = $reserve->seat;
+
                 return [
                     'id' => $seat?->id,
                     'rowNumber' => $seat?->row,

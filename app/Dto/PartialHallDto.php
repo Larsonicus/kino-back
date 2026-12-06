@@ -37,6 +37,6 @@ class PartialHallDto
             'cinema_id' => $this->cinemaId,
             'row_number' => $this->rowNumber,
             'seat_number' => $this->seatNumber,
-        ], fn($value) => $value !== null);
+        ], fn ($value) => $value !== null);
     }
 }

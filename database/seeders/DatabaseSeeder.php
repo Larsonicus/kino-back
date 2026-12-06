@@ -25,7 +25,7 @@ class DatabaseSeeder extends Seeder
             MoviesTableSeeder::class,
             ScheduleSeeder::class,
             SessionsSeatsReserveTableSeeder::class,
-            PermissionsSeeder::class
+            PermissionsSeeder::class,
         ]);
     }
 }

@@ -2,14 +2,11 @@
 
 namespace App\Http\Controllers;
 
-use App\Models\Schedule;
-use App\Http\Resources\CalendarResource;
-use Carbon\CarbonPeriod;
-use Illuminate\Support\Facades\DB;
-use App\Models\HallSession;
 use App\Dto\GetCalendarDto;
-use Illuminate\Http\Request;
+use App\Http\Resources\CalendarResource;
+use App\Models\HallSession;
 use Carbon\Carbon;
+use Illuminate\Http\Request;
 
 class CalendarController extends Controller
 {
@@ -21,21 +18,22 @@ class CalendarController extends Controller
         $start = now()->startOfDay();
         $end = now()->addDays(30)->endOfDay();
         $period = \Carbon\CarbonPeriod::create($start, $end);
-        $dates = collect($period)->map(fn($d) => $d->toDateString());
+        $dates = collect($period)->map(fn ($d) => $d->toDateString());
 
         $sessions = HallSession::with(['hall', 'hall.cinema'])
             ->whereBetween('start_time', [$start, $end])
-            ->whereHas('hall.cinema', fn($q) => $q->where('city_id', $cityId))
+            ->whereHas('hall.cinema', fn ($q) => $q->where('city_id', $cityId))
             ->get()
-            ->map(function($session) {
+            ->map(function ($session) {
                 $totalSeats = $session->hall->seats()->count();
                 $reservedSeats = $session->reservedSeats()->count();
                 $session->free_seats_count = $totalSeats - $reservedSeats;
+
                 return $session;
             })
-            ->groupBy(fn($s) => Carbon::parse($s->start_time)->toDateString());
+            ->groupBy(fn ($s) => Carbon::parse($s->start_time)->toDateString());
 
-        $calendarItems = $dates->map(fn($date) => (object)[
+        $calendarItems = $dates->map(fn ($date) => (object) [
             'date' => $date,
             'sessions_by_date' => collect($sessions->get($date)),
         ]);

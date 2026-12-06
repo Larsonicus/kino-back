@@ -18,11 +18,11 @@ class CalendarResource extends JsonResource
             ];
         }
 
-        $allSeatsOccupied = $sessions->every(fn($s) => $s->free_seats_count === 0);
+        $allSeatsOccupied = $sessions->every(fn ($s) => $s->free_seats_count === 0);
 
         return [
             'date' => $date,
-            'isSelected' => !$allSeatsOccupied,
+            'isSelected' => ! $allSeatsOccupied,
         ];
     }
 }
