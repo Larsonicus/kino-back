@@ -57,7 +57,7 @@ def fetch(a):
     except FileNotFoundError:
         new = True
     with open(a.out, "a", newline="", encoding="utf-8") as f:
-        w = csv.writer(f)
+        w = csv.writer(f, lineterminator="\n")
         if new:
             w.writerow(FIELDS)
         w.writerows(rows)
