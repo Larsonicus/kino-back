@@ -2,39 +2,44 @@ services:
   app:
     build:
       context: .
-      dockerfile: Dockerfile
-    container_name: laravel_app
-    restart: unless-stopped
-    working_dir: /var/www
+      target: runtime
+    image: kino-back:local
     ports:
-      - "8000:8000"
-    volumes:
-      - ./:/var/www
-    networks:
-      - laravel
+      - "${APP_PORT:-8000}:8000"
+    environment:
+      APP_KEY: ${APP_KEY:-}
+      APP_URL: ${APP_URL:-http://localhost:8000}
+      APP_DEBUG: ${APP_DEBUG:-false}
+      DB_HOST: db
+      DB_PORT: 5432
+      DB_DATABASE: ${DB_DATABASE:-kino}
+      DB_USERNAME: ${DB_USERNAME:-kino}
+      DB_PASSWORD: ${DB_PASSWORD:-kino}
+      JWT_SECRET: ${JWT_SECRET:-}
+      CACHE_STORE: database
+      SESSION_DRIVER: database
+      QUEUE_CONNECTION: database
+      RUN_MIGRATIONS: ${RUN_MIGRATIONS:-true}
+      SEED_DATABASE: ${SEED_DATABASE:-false}
     depends_on:
-      - db
-    command: php artisan serve --host=0.0.0.0 --port=8000
+      db:
+        condition: service_healthy
+    restart: unless-stopped
 
-  # db:
-  #   image: postgres:15-alpine
-  #   container_name: laravel_postgres
-  #   restart: unless-stopped
-  #   environment:
-  #     POSTGRES_DB: laravel
-  #     POSTGRES_USER: laravel
-  #     POSTGRES_PASSWORD: secret
-  #   ports:
-  #     - "5432:5432"
-  #   volumes:
-  #     - postgres_data:/var/lib/postgresql/data
-  #   networks:
-  #     - laravel
-
-networks:
-  laravel:
-    driver: bridge
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: ${DB_DATABASE:-kino}
+      POSTGRES_USER: ${DB_USERNAME:-kino}
+      POSTGRES_PASSWORD: ${DB_PASSWORD:-kino}
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+    restart: unless-stopped
 
 volumes:
-  # postgres_data:
-  #   driver: local
+  postgres_data:

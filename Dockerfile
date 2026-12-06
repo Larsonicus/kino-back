@@ -1,34 +1,39 @@
-FROM php:8.2-fpm
+FROM php:8.4-cli-alpine AS base
 
-# Установка системных зависимостей
-RUN apt-get update && apt-get install -y \
-  git \
-  curl \
-  libpng-dev \
-  libonig-dev \
-  libxml2-dev \
-  libpq-dev \
-  zip \
-  unzip
+RUN apk add --no-cache libpq \
+    && apk add --no-cache --virtual .build-deps $PHPIZE_DEPS postgresql-dev \
+    && docker-php-ext-install pdo_pgsql bcmath pcntl \
+    && apk del .build-deps
 
-# Очистка кеша
-RUN apt-get clean && rm -rf /var/lib/apt/lists/*
+WORKDIR /var/www
 
-# Установка PHP расширений
-RUN docker-php-ext-install pdo pdo_pgsql pgsql mbstring exif pcntl bcmath gd
+FROM base AS vendor
 
-# Установка Composer
-COPY --from=composer:latest /usr/bin/composer /usr/bin/composer
+COPY --from=composer:2 /usr/bin/composer /usr/bin/composer
 
-# Создание пользователя для Laravel
-RUN groupadd -g 1000 www && \
-  useradd -u 1000 -ms /bin/bash -g www www
+COPY composer.json composer.lock ./
+RUN composer install --no-dev --no-scripts --no-autoloader --no-interaction --prefer-dist
 
-# Копирование прав на приложение
-COPY --chown=www:www . /var/www
+COPY . .
+RUN composer dump-autoload --no-dev --optimize --classmap-authoritative \
+    && php artisan package:discover --ansi
 
-# Переключение на пользователя www
-USER www
+FROM base AS runtime
+
+COPY --from=vendor --chown=www-data:www-data /var/www /var/www
+COPY --chmod=755 docker/entrypoint.sh /usr/local/bin/entrypoint
+
+USER www-data
+
+ENV APP_ENV=production \
+    APP_DEBUG=false \
+    LOG_CHANNEL=stderr \
+    DB_CONNECTION=pgsql
 
 EXPOSE 8000
-CMD ["php-fpm"]
+
+HEALTHCHECK --interval=10s --timeout=3s --start-period=20s --retries=3 \
+    CMD wget -qO- http://127.0.0.1:8000/api/health || exit 1
+
+ENTRYPOINT ["entrypoint"]
+CMD ["php", "artisan", "serve", "--host=0.0.0.0", "--port=8000"]
