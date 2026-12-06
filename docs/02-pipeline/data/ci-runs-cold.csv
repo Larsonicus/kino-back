@@ -11,3 +11,65 @@ label,run_id,attempt,job,step,seconds
 "Кэш Docker, холодный",47622989019,1,pipeline,Post Build Docker image,2.0
 "Кэш Docker, холодный",47622989019,1,pipeline,Post Set up Docker Buildx,2.0
 "Кэш Docker, холодный",47622989019,1,pipeline,Post Checkout,0.0
+"Кэш composer, холодный",47623742200,1,*,*,72.0
+"Кэш composer, холодный",47623742200,1,pipeline,*,72.0
+"Кэш composer, холодный",47623742200,1,pipeline,Checkout,1.0
+"Кэш composer, холодный",47623742200,1,pipeline,Set up PHP,2.0
+"Кэш composer, холодный",47623742200,1,pipeline,Cache Composer dependencies,1.0
+"Кэш composer, холодный",47623742200,1,pipeline,Install dependencies,4.0
+"Кэш composer, холодный",47623742200,1,pipeline,Lint and format,1.0
+"Кэш composer, холодный",47623742200,1,pipeline,Unit tests,1.0
+"Кэш composer, холодный",47623742200,1,pipeline,Set up Docker Buildx,8.0
+"Кэш composer, холодный",47623742200,1,pipeline,Build Docker image,45.0
+"Кэш composer, холодный",47623742200,1,pipeline,Post Build Docker image,1.0
+"Кэш composer, холодный",47623742200,1,pipeline,Post Set up Docker Buildx,3.0
+"Кэш composer, холодный",47623742200,1,pipeline,Post Cache Composer dependencies,1.0
+"Кэш composer, холодный",47623742200,1,pipeline,Post Checkout,0.0
+"Параллельные job, холодный",47623745379,1,*,*,57.0
+"Параллельные job, холодный",47623745379,1,test,*,15.0
+"Параллельные job, холодный",47623745379,1,test,Checkout,1.0
+"Параллельные job, холодный",47623745379,1,test,Set up PHP,3.0
+"Параллельные job, холодный",47623745379,1,test,Cache Composer dependencies,0.0
+"Параллельные job, холодный",47623745379,1,test,Install dependencies,6.0
+"Параллельные job, холодный",47623745379,1,test,Unit tests,0.0
+"Параллельные job, холодный",47623745379,1,test,Post Cache Composer dependencies,2.0
+"Параллельные job, холодный",47623745379,1,test,Post Checkout,0.0
+"Параллельные job, холодный",47623745379,1,lint,*,16.0
+"Параллельные job, холодный",47623745379,1,lint,Checkout,1.0
+"Параллельные job, холодный",47623745379,1,lint,Set up PHP,3.0
+"Параллельные job, холодный",47623745379,1,lint,Cache Composer dependencies,0.0
+"Параллельные job, холодный",47623745379,1,lint,Install dependencies,5.0
+"Параллельные job, холодный",47623745379,1,lint,Lint and format,2.0
+"Параллельные job, холодный",47623745379,1,lint,Post Cache Composer dependencies,0.0
+"Параллельные job, холодный",47623745379,1,lint,Post Checkout,0.0
+"Параллельные job, холодный",47623745379,1,docker,*,57.0
+"Параллельные job, холодный",47623745379,1,docker,Checkout,1.0
+"Параллельные job, холодный",47623745379,1,docker,Set up Docker Buildx,5.0
+"Параллельные job, холодный",47623745379,1,docker,Build Docker image,45.0
+"Параллельные job, холодный",47623745379,1,docker,Post Build Docker image,2.0
+"Параллельные job, холодный",47623745379,1,docker,Post Set up Docker Buildx,2.0
+"Параллельные job, холодный",47623745379,1,docker,Post Checkout,0.0
+"Concurrency, холодный",47623790656,1,*,*,62.0
+"Concurrency, холодный",47623790656,1,docker,*,62.0
+"Concurrency, холодный",47623790656,1,docker,Checkout,1.0
+"Concurrency, холодный",47623790656,1,docker,Set up Docker Buildx,7.0
+"Concurrency, холодный",47623790656,1,docker,Build Docker image,46.0
+"Concurrency, холодный",47623790656,1,docker,Post Build Docker image,1.0
+"Concurrency, холодный",47623790656,1,docker,Post Set up Docker Buildx,3.0
+"Concurrency, холодный",47623790656,1,docker,Post Checkout,0.0
+"Concurrency, холодный",47623790656,1,test,*,12.0
+"Concurrency, холодный",47623790656,1,test,Checkout,0.0
+"Concurrency, холодный",47623790656,1,test,Set up PHP,3.0
+"Concurrency, холодный",47623790656,1,test,Cache Composer dependencies,0.0
+"Concurrency, холодный",47623790656,1,test,Install dependencies,5.0
+"Concurrency, холодный",47623790656,1,test,Unit tests,1.0
+"Concurrency, холодный",47623790656,1,test,Post Cache Composer dependencies,0.0
+"Concurrency, холодный",47623790656,1,test,Post Checkout,0.0
+"Concurrency, холодный",47623790656,1,lint,*,14.0
+"Concurrency, холодный",47623790656,1,lint,Checkout,1.0
+"Concurrency, холодный",47623790656,1,lint,Set up PHP,3.0
+"Concurrency, холодный",47623790656,1,lint,Cache Composer dependencies,0.0
+"Concurrency, холодный",47623790656,1,lint,Install dependencies,5.0
+"Concurrency, холодный",47623790656,1,lint,Lint and format,2.0
+"Concurrency, холодный",47623790656,1,lint,Post Cache Composer dependencies,0.0
+"Concurrency, холодный",47623790656,1,lint,Post Checkout,1.0
