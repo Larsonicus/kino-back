@@ -2,15 +2,16 @@
 
 namespace App\Http\Controllers;
 
+use App\Http\Resources\SeatResource;
 use App\Models\Seat;
 use Illuminate\Http\Request;
-use App\Http\Resources\SeatResource;
 
 class SeatController extends Controller
 {
     public function index()
     {
         $seats = Seat::get();
+
         return SeatResource::collection($seats);
     }
 
@@ -31,6 +32,7 @@ class SeatController extends Controller
     public function show($id)
     {
         $seat = Seat::with('hall')->findOrFail($id);
+
         return response()->json($seat);
     }
 

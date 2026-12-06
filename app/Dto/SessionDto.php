@@ -2,8 +2,8 @@
 
 namespace App\Dto;
 
-use Illuminate\Http\Request;
 use Carbon\Carbon;
+use Illuminate\Http\Request;
 
 class SessionDto
 {
@@ -19,10 +19,10 @@ class SessionDto
     {
         $data = $request->validate([
             'startTime' => 'required|date',
-            'endTime'   => 'required|date|after:startTime',
-            'hallId'    => 'required|integer|exists:halls,id',
-            'movieId'   => 'required|integer|exists:movies,id',
-            'price'     => 'nullable|integer|min:0',
+            'endTime' => 'required|date|after:startTime',
+            'hallId' => 'required|integer|exists:halls,id',
+            'movieId' => 'required|integer|exists:movies,id',
+            'price' => 'nullable|integer|min:0',
         ]);
 
         return new self(

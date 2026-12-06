@@ -1,15 +1,15 @@
 <?php
 
+use App\Http\Middleware\Authenticate;
 use Illuminate\Foundation\Application;
 use Illuminate\Foundation\Configuration\Exceptions;
 use Illuminate\Foundation\Configuration\Middleware;
 use Illuminate\Http\Request;
-use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;
-use Symfony\Component\HttpKernel\Exception\MethodNotAllowedHttpException;
-use App\Http\Middleware\Authenticate;
-use Spatie\Permission\Middleware\RoleMiddleware;
-use Spatie\Permission\Middleware\PermissionMiddleware;
 use Spatie\Permission\Exceptions\UnauthorizedException;
+use Spatie\Permission\Middleware\PermissionMiddleware;
+use Spatie\Permission\Middleware\RoleMiddleware;
+use Symfony\Component\HttpKernel\Exception\MethodNotAllowedHttpException;
+use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;
 
 return Application::configure(basePath: dirname(__DIR__))
     ->withRouting(
@@ -35,7 +35,7 @@ return Application::configure(basePath: dirname(__DIR__))
         $exceptions->renderable(function (MethodNotAllowedHttpException $e, Request $request) {
             return response()->json([
                 'message' => 'Method not allowed',
-                'allowedMethods' => $e->getHeaders()['Allow'] ?? 'Unknown'
+                'allowedMethods' => $e->getHeaders()['Allow'] ?? 'Unknown',
             ], 405);
         });
 
@@ -45,7 +45,3 @@ return Application::configure(basePath: dirname(__DIR__))
             ], 403);
         });
     })->create();
-
-
-
-

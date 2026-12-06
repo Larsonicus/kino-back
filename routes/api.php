@@ -1,17 +1,17 @@
 <?php
 
-use App\Http\Controllers\CityController;
-use App\Http\Controllers\SeatController;
-use App\Http\Controllers\HallController;
-use App\Http\Controllers\CinemaController;
-use App\Http\Controllers\MovieController;
-use App\Http\Controllers\ScheduleController;
-use App\Http\Controllers\CinemaScheduleController;
-use App\Http\Controllers\HallScheduleController;
-use App\Http\Controllers\SessionController;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\CalendarController;
+use App\Http\Controllers\CinemaController;
+use App\Http\Controllers\CinemaScheduleController;
+use App\Http\Controllers\CityController;
+use App\Http\Controllers\HallController;
+use App\Http\Controllers\HallScheduleController;
+use App\Http\Controllers\MovieController;
 use App\Http\Controllers\OrderController;
+use App\Http\Controllers\ScheduleController;
+use App\Http\Controllers\SeatController;
+use App\Http\Controllers\SessionController;
 
 Route::get('/calendar', [CalendarController::class, 'index']);
 
@@ -90,7 +90,7 @@ Route::middleware('auth:api')->group(function () {
 });
 
 Route::group([
-    'prefix' => 'auth'
+    'prefix' => 'auth',
 ], function () {
     Route::post('/login', [AuthController::class, 'login']);
     Route::post('/register', [AuthController::class, 'register']);

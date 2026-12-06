@@ -2,8 +2,8 @@
 
 namespace Database\Seeders;
 
-use Illuminate\Database\Seeder;
 use App\Models\Movie;
+use Illuminate\Database\Seeder;
 
 class MoviesTableSeeder extends Seeder
 {

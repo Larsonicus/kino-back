@@ -7,9 +7,9 @@ use App\Dto\RegisterDto;
 use App\Http\Resources\AuthResource;
 use App\Http\Resources\UserResource;
 use App\Services\AuthService;
+use Illuminate\Auth\AuthenticationException;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
-use Illuminate\Auth\AuthenticationException;
 
 class AuthController extends Controller
 {
@@ -22,7 +22,7 @@ class AuthController extends Controller
         $dto = LoginDto::fromRequest($request);
         $response = $this->authService->login($dto);
 
-        if (!$response) {
+        if (! $response) {
             throw new AuthenticationException('Invalid credentials');
         }
 

@@ -2,14 +2,14 @@
 
 namespace Database\Seeders;
 
+use App\Models\CinemaSchedule;
+use App\Models\Hall;
+use App\Models\HallSchedule;
+use App\Models\Movie;
+use App\Models\Schedule;
 use Illuminate\Database\Seeder;
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\DB;
-use App\Models\Schedule;
-use App\Models\CinemaSchedule;
-use App\Models\HallSchedule;
-use App\Models\Movie;
-use App\Models\Hall;
 
 class ScheduleSeeder extends Seeder
 {

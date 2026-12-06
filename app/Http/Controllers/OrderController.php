@@ -2,14 +2,14 @@
 
 namespace App\Http\Controllers;
 
-use App\Models\Order;
-use App\Models\HallSession;
 use App\Dto\OrderDto;
 use App\Http\Resources\OrderResource;
+use App\Models\HallSession;
+use App\Models\Order;
+use Carbon\Carbon;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
-use Carbon\Carbon;
 
 class OrderController extends Controller
 {
@@ -21,10 +21,10 @@ class OrderController extends Controller
             'session.hallSchedule.cinemaSchedule.schedule.movie',
             'session.hallSchedule.cinemaSchedule.cinema',
             'session.hall',
-            'reservedSeats.seat'
+            'reservedSeats.seat',
         ])
-        ->where('user_id', $user->id)
-        ->get();
+            ->where('user_id', $user->id)
+            ->get();
 
         return OrderResource::collection($orders);
     }
@@ -38,16 +38,16 @@ class OrderController extends Controller
             'hallSchedule.cinemaSchedule.schedule',
             'hallSchedule.cinemaSchedule.cinema',
             'hall',
-            'reservedSeats.seat'
+            'reservedSeats.seat',
         ])->find($data->sessionId);
 
         $sessionStart = Carbon::parse(
-            $hallSession->hallSchedule->cinemaSchedule->date . ' ' . $hallSession->start_time
+            $hallSession->hallSchedule->cinemaSchedule->date.' '.$hallSession->start_time
         );
 
         if ($sessionStart->lt(now())) {
             return response()->json([
-                'message' => 'Нельзя купить места на прошедший сеанс'
+                'message' => 'Нельзя купить места на прошедший сеанс',
             ], 422);
         }
 
@@ -57,26 +57,26 @@ class OrderController extends Controller
 
         if ($alreadyReserved) {
             return response()->json([
-                'message' => 'Некоторые места уже забронированы'
+                'message' => 'Некоторые места уже забронированы',
             ], 422);
         }
 
-        $order = DB::transaction(function() use ($user, $hallSession, $data) {
+        $order = DB::transaction(function () use ($user, $hallSession, $data) {
             $order = Order::create([
                 'user_id' => $user->id,
-                'session_id' => $hallSession->id
+                'session_id' => $hallSession->id,
             ]);
 
             foreach ($data->seatIds as $seatId) {
                 $seat = $hallSession->hall->seats()->find($seatId);
 
-                if (!$seat) {
+                if (! $seat) {
                     throw new \Exception("Место с ID $seatId не найдено в зале");
                 }
 
                 $hallSession->reservedSeats()->create([
                     'order_id' => $order->id,
-                    'seat_id' => $seatId
+                    'seat_id' => $seatId,
                 ]);
             }
 
@@ -87,7 +87,7 @@ class OrderController extends Controller
             'session.hallSchedule.cinemaSchedule.schedule.movie',
             'session.hallSchedule.cinemaSchedule.cinema',
             'session.hall',
-            'reservedSeats.seat'
+            'reservedSeats.seat',
         ]);
 
         return new OrderResource($order);

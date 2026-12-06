@@ -1,16 +1,17 @@
 <?php
+
 namespace App\Http\Controllers;
 
-use App\Services\SessionService;
-use Illuminate\Http\Request;
 use App\Dto\SessionDto;
-use App\Models\Schedule;
-use App\Models\HallSchedule;
-use App\Models\CinemaSchedule;
-use App\Models\HallSession;
-use App\Models\Hall;
-use Carbon\Carbon;
 use App\Http\Resources\SessionResource;
+use App\Models\CinemaSchedule;
+use App\Models\Hall;
+use App\Models\HallSchedule;
+use App\Models\HallSession;
+use App\Models\Schedule;
+use App\Services\SessionService;
+use Carbon\Carbon;
+use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 
 class SessionController extends Controller
@@ -22,12 +23,14 @@ class SessionController extends Controller
     public function index()
     {
         $sessions = $this->sessionService->getAllSessionsWithSeatsStatus();
+
         return SessionResource::collection($sessions);
     }
 
     public function show($id)
     {
         $session = $this->sessionService->getSessionWithSeatsStatus($id);
+
         return new SessionResource($session);
     }
 
@@ -35,9 +38,9 @@ class SessionController extends Controller
     {
         $dto = SessionDto::fromRequest($request);
 
-        if (!$dto->startTime->isSameDay($dto->endTime)) {
+        if (! $dto->startTime->isSameDay($dto->endTime)) {
             return response()->json([
-                'message' => 'Сессия не может выходить за пределы одного дня.'
+                'message' => 'Сессия не может выходить за пределы одного дня.',
             ], 422);
         }
 
@@ -46,7 +49,7 @@ class SessionController extends Controller
 
         if ($dto->startTime->lt($nowWithBuffer)) {
             return response()->json([
-                'message' => 'Начальное время сессии слишком давно прошло.'
+                'message' => 'Начальное время сессии слишком давно прошло.',
             ], 422);
         }
 
@@ -70,10 +73,10 @@ class SessionController extends Controller
 
             $overlap = HallSession::where('hall_id', $dto->hallId)
                 ->whereDate('start_time', $dto->startTime->toDateString())
-                ->where(function($query) use ($dto) {
+                ->where(function ($query) use ($dto) {
                     $query->whereBetween('start_time', [$dto->startTime, $dto->endTime])
                         ->orWhereBetween('end_time', [$dto->startTime, $dto->endTime])
-                        ->orWhere(function($q) use ($dto) {
+                        ->orWhere(function ($q) use ($dto) {
                             $q->where('start_time', '<=', $dto->startTime)
                                 ->where('end_time', '>=', $dto->endTime);
                         });
@@ -82,7 +85,7 @@ class SessionController extends Controller
 
             if ($overlap) {
                 return response()->json([
-                    'message' => 'В этом зале уже есть сессия в указанный промежуток времени.'
+                    'message' => 'В этом зале уже есть сессия в указанный промежуток времени.',
                 ], 422);
             }
 
@@ -109,20 +112,19 @@ class SessionController extends Controller
 
             $session->delete();
 
-            if (!HallSession::where('hall_schedule_id', $hallScheduleId)->exists()) {
+            if (! HallSession::where('hall_schedule_id', $hallScheduleId)->exists()) {
                 HallSchedule::where('id', $hallScheduleId)->delete();
             }
 
-            if ($cinemaScheduleId && !HallSchedule::where('cinema_schedule_id', $cinemaScheduleId)->exists()) {
+            if ($cinemaScheduleId && ! HallSchedule::where('cinema_schedule_id', $cinemaScheduleId)->exists()) {
                 CinemaSchedule::where('id', $cinemaScheduleId)->delete();
             }
 
-            if ($scheduleId && !CinemaSchedule::where('schedule_id', $scheduleId)->exists()) {
+            if ($scheduleId && ! CinemaSchedule::where('schedule_id', $scheduleId)->exists()) {
                 Schedule::where('id', $scheduleId)->delete();
             }
         });
 
         return response()->noContent();
+    }
 }
-}
-

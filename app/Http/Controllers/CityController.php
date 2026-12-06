@@ -2,11 +2,11 @@
 
 namespace App\Http\Controllers;
 
-use App\Models\City;
-use Illuminate\Http\Request;
 use App\Dto\CityDto;
 use App\Dto\PartialCityDto;
 use App\Http\Resources\CityResource;
+use App\Models\City;
+use Illuminate\Http\Request;
 
 class CityController extends Controller
 {

@@ -2,12 +2,12 @@
 
 namespace Database\Seeders;
 
-use Illuminate\Database\Seeder;
-use Spatie\Permission\Models\Role;
-use Spatie\Permission\Models\Permission;
 use App\Models\User;
-use Spatie\Permission\PermissionRegistrar;
+use Illuminate\Database\Seeder;
 use Illuminate\Support\Facades\Hash;
+use Spatie\Permission\Models\Permission;
+use Spatie\Permission\Models\Role;
+use Spatie\Permission\PermissionRegistrar;
 
 class PermissionsSeeder extends Seeder
 {
@@ -31,7 +31,7 @@ class PermissionsSeeder extends Seeder
         $userRole = Role::firstOrCreate(['name' => 'user']);
 
         $adminRole->givePermissionTo(Permission::all());
-        $userPermissions = array_filter($permissions, fn($p) => str_starts_with($p, 'view'));
+        $userPermissions = array_filter($permissions, fn ($p) => str_starts_with($p, 'view'));
         $userRole->givePermissionTo($userPermissions);
 
         $admin = User::firstOrCreate(

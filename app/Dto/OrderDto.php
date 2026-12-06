@@ -7,6 +7,7 @@ use Illuminate\Http\Request;
 class OrderDto
 {
     public int $sessionId;
+
     public array $seatIds;
 
     private function __construct(int $sessionId, array $seatIds)
