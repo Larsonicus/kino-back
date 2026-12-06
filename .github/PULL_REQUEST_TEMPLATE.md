@@ -1,6 +1,6 @@
 ## Задача
 
-KINO-
+https://kino-study.atlassian.net/browse/KINO-
 
 ## Что изменено
 
