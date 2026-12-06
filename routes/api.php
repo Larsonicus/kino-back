@@ -7,11 +7,14 @@ use App\Http\Controllers\CinemaScheduleController;
 use App\Http\Controllers\CityController;
 use App\Http\Controllers\HallController;
 use App\Http\Controllers\HallScheduleController;
+use App\Http\Controllers\HealthController;
 use App\Http\Controllers\MovieController;
 use App\Http\Controllers\OrderController;
 use App\Http\Controllers\ScheduleController;
 use App\Http\Controllers\SeatController;
 use App\Http\Controllers\SessionController;
+
+Route::get('/health', HealthController::class);
 
 Route::get('/calendar', [CalendarController::class, 'index']);
 
