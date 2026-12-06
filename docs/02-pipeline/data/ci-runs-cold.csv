@@ -1,0 +1,13 @@
+label,run_id,attempt,job,step,seconds
+"Кэш Docker, холодный",47622989019,1,*,*,84.0
+"Кэш Docker, холодный",47622989019,1,pipeline,*,84.0
+"Кэш Docker, холодный",47622989019,1,pipeline,Checkout,1.0
+"Кэш Docker, холодный",47622989019,1,pipeline,Set up PHP,2.0
+"Кэш Docker, холодный",47622989019,1,pipeline,Install dependencies,5.0
+"Кэш Docker, холодный",47622989019,1,pipeline,Lint and format,1.0
+"Кэш Docker, холодный",47622989019,1,pipeline,Unit tests,1.0
+"Кэш Docker, холодный",47622989019,1,pipeline,Set up Docker Buildx,7.0
+"Кэш Docker, холодный",47622989019,1,pipeline,Build Docker image,58.0
+"Кэш Docker, холодный",47622989019,1,pipeline,Post Build Docker image,2.0
+"Кэш Docker, холодный",47622989019,1,pipeline,Post Set up Docker Buildx,2.0
+"Кэш Docker, холодный",47622989019,1,pipeline,Post Checkout,0.0
