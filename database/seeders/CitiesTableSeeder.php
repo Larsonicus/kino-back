@@ -15,6 +15,9 @@ class CitiesTableSeeder extends Seeder
         $cities = [
             ['name' => 'Москва', 'lat' => 55.7558, 'long' => 37.6173],
             ['name' => 'Санкт-Петербург', 'lat' => 59.9343, 'long' => 30.3351],
+            ['name' => 'Новосибирск', 'lat' => 55.0084, 'long' => 82.9357],
+            ['name' => 'Екатеринбург', 'lat' => 56.8389, 'long' => 60.6057],
+            ['name' => 'Казань', 'lat' => 55.7903, 'long' => 49.1347],
         ];
 
         City::insert($cities);
