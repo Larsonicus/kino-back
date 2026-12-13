@@ -12,7 +12,7 @@ class SessionSeatResource extends JsonResource
             'id' => $this->id,
             'rowNumber' => $this->row,
             'seatNumber' => $this->col,
-            'price' => $this->price,
+            'price' => (float) $this->price,
             'isReserved' => $this->isReserved,
         ];
     }

@@ -11,18 +11,15 @@ class SeatsTableSeeder extends Seeder
     {
         $places = [];
 
-        $halls = DB::table('halls')->pluck('id');
+        $halls = DB::table('halls')->orderBy('id')->pluck('id');
 
         foreach ($halls as $hallId) {
-            $rowCount = rand(5, 15);
-            $colCount = rand(5, 15);
-
-            for ($row = 1; $row <= $rowCount; $row++) {
-                for ($col = 1; $col <= $colCount; $col++) {
+            for ($row = 1; $row <= 5; $row++) {
+                for ($col = 1; $col <= 5; $col++) {
                     $places[] = [
                         'row' => $row,
                         'col' => $col,
-                        'price' => rand(500, 2500),
+                        'price' => 900,
                         'hall_id' => $hallId,
                         'created_at' => now(),
                         'updated_at' => now(),

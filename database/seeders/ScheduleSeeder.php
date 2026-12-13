@@ -2,77 +2,43 @@
 
 namespace Database\Seeders;
 
-use App\Models\CinemaSchedule;
-use App\Models\Hall;
-use App\Models\HallSchedule;
+use App\Models\Cinema;
 use App\Models\Movie;
 use App\Models\Schedule;
 use Illuminate\Database\Seeder;
-use Illuminate\Support\Carbon;
-use Illuminate\Support\Facades\DB;
 
 class ScheduleSeeder extends Seeder
 {
     public function run(): void
     {
-        $movies = Movie::pluck('id');
-        $halls = Hall::all();
+        $today = today()->toImmutable();
+        $movies = Movie::orderBy('id')->pluck('id');
+        $cinemas = Cinema::with('halls')->orderBy('id')->get();
 
-        if ($movies->isEmpty() || $halls->isEmpty()) {
-            return;
-        }
-
-        for ($i = 0; $i < 7; $i++) {
-
-            $date = Carbon::today()->addDays($i);
-
+        // На послезавтра оставляем афишу пустой.
+        foreach ([0, 1, 3, 4, 5, 6] as $offset) {
+            $date = $today->addDays($offset);
             $schedule = Schedule::create([
                 'date' => $date->toDateString(),
-                'movie_id' => $movies->random(),
+                'movie_id' => $movies[$offset % $movies->count()],
             ]);
 
-            $cinemaSchedules = $halls
-                ->pluck('cinema_id')
-                ->unique()
-                ->mapWithKeys(function ($cinemaId) use ($schedule) {
-                    $cs = CinemaSchedule::create([
-                        'schedule_id' => $schedule->id,
-                        'cinema_id' => $cinemaId,
-                    ]);
+            foreach ($cinemas as $cinema) {
+                $cinemaSchedule = $schedule->cinemaSchedules()->create(['cinema_id' => $cinema->id]);
 
-                    return [$cinemaId => $cs->id];
-                });
+                foreach ($cinema->halls as $hall) {
+                    $hallSchedule = $cinemaSchedule->hallSchedules()->create(['hall_id' => $hall->id]);
 
-            $hallSchedules = $halls->mapWithKeys(function ($hall) use ($cinemaSchedules) {
-                $hs = HallSchedule::create([
-                    'hall_id' => $hall->id,
-                    'cinema_schedule_id' => $cinemaSchedules[$hall->cinema_id],
-                ]);
-
-                return [$hall->id => $hs->id];
-            });
-
-            $sessions = $halls->flatMap(function ($hall) use ($date, $hallSchedules) {
-
-                $times = [10, 13, 16];
-
-                return collect($times)->map(function ($hour) use ($hall, $date, $hallSchedules) {
-
-                    $start = $date->copy()->setTime($hour, 0);
-                    $end = $start->copy()->addHours(2);
-
-                    return [
-                        'hall_schedule_id' => $hallSchedules[$hall->id],
-                        'hall_id' => $hall->id,
-                        'start_time' => $start,
-                        'end_time' => $end,
-                        'created_at' => now(),
-                        'updated_at' => now(),
-                    ];
-                });
-            });
-
-            DB::table('halls_sessions')->insert($sessions->toArray());
+                    foreach ([16, 19] as $hour) {
+                        $start = $date->setTime($hour, 0);
+                        $hallSchedule->sessions()->create([
+                            'hall_id' => $hall->id,
+                            'start_time' => $start,
+                            'end_time' => $start->addHours(2),
+                        ]);
+                    }
+                }
+            }
         }
     }
 }
