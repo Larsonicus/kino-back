@@ -38,22 +38,22 @@ class OrderController extends Controller
     {
         $data = OrderDto::fromRequest($request);
 
-        $session = HallSession::findOrFail($data->sessionId);
-
-        if ($session->start_time->isPast()) {
-            return MessageResource::error('Нельзя купить места на прошедший сеанс', 422);
-        }
-
-        $seatCount = $session->hall->seats()->whereKey($data->seatIds)->count();
-
-        if ($seatCount !== count($data->seatIds)) {
-            throw ValidationException::withMessages([
-                'seatIds' => 'Выбранные места не найдены в зале этого сеанса.',
-            ]);
-        }
-
         try {
-            $order = DB::transaction(function () use ($session, $data) {
+            return DB::transaction(function () use ($data) {
+                $session = HallSession::sharedLock()->findOrFail($data->sessionId);
+
+                if ($session->start_time->isPast()) {
+                    return MessageResource::error('Нельзя купить места на прошедший сеанс', 422);
+                }
+
+                $seatCount = $session->hall->seats()->whereKey($data->seatIds)->count();
+
+                if ($seatCount !== count($data->seatIds)) {
+                    throw ValidationException::withMessages([
+                        'seatIds' => 'Выбранные места не найдены в зале этого сеанса.',
+                    ]);
+                }
+
                 $order = Order::create([
                     'user_id' => Auth::id(),
                     'session_id' => $session->id,
@@ -69,10 +69,10 @@ class OrderController extends Controller
 
                 SessionSeatReserve::insert($reservations->all());
 
-                return $order;
+                return new OrderResource($order->load(self::RELATIONS));
             });
         } catch (UniqueConstraintViolationException $e) {
-            $reservedIds = $session->reservedSeats()
+            $reservedIds = SessionSeatReserve::where('session_id', $data->sessionId)
                 ->whereIn('seat_id', $data->seatIds)
                 ->pluck('seat_id');
 
@@ -84,7 +84,5 @@ class OrderController extends Controller
                 'seatIds' => $reservedIds,
             ]);
         }
-
-        return new OrderResource($order->load(self::RELATIONS));
     }
 }
