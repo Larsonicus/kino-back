@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Dto\SessionDto;
+use App\Http\Resources\MessageResource;
 use App\Http\Resources\SessionResource;
 use App\Models\CinemaSchedule;
 use App\Models\Hall;
@@ -39,18 +40,14 @@ class SessionController extends Controller
         $dto = SessionDto::fromRequest($request);
 
         if (! $dto->startTime->isSameDay($dto->endTime)) {
-            return response()->json([
-                'message' => 'Сессия не может выходить за пределы одного дня.',
-            ], 422);
+            return MessageResource::error('Сессия не может выходить за пределы одного дня.', 422);
         }
 
         $bufferMinutes = 5;
         $nowWithBuffer = Carbon::now()->subMinutes($bufferMinutes);
 
         if ($dto->startTime->lt($nowWithBuffer)) {
-            return response()->json([
-                'message' => 'Начальное время сессии слишком давно прошло.',
-            ], 422);
+            return MessageResource::error('Начальное время сессии слишком давно прошло.', 422);
         }
 
         return DB::transaction(function () use ($dto) {
@@ -84,9 +81,7 @@ class SessionController extends Controller
                 ->exists();
 
             if ($overlap) {
-                return response()->json([
-                    'message' => 'В этом зале уже есть сессия в указанный промежуток времени.',
-                ], 422);
+                return MessageResource::error('В этом зале уже есть сессия в указанный промежуток времени.', 422);
             }
 
             $session = HallSession::create([

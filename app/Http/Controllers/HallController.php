@@ -6,6 +6,7 @@ use App\Dto\GetHallsDto;
 use App\Dto\HallDto;
 use App\Dto\PartialHallDto;
 use App\Http\Resources\HallResource;
+use App\Http\Resources\MessageResource;
 use App\Models\Hall;
 use Illuminate\Http\Request;
 
@@ -25,7 +26,7 @@ class HallController extends Controller
         $hall = Hall::find($id);
 
         if (! $hall) {
-            return response()->json(['message' => 'Hall not found'], 404);
+            return MessageResource::error('Hall not found', 404);
         }
 
         return new HallResource($hall);

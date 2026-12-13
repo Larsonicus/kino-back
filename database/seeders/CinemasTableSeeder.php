@@ -9,9 +9,10 @@ class CinemasTableSeeder extends Seeder
 {
     public function run(): void
     {
+        $cities = DB::table('cities')->pluck('id', 'name');
         $cinemas = [
             [
-                'city_id' => 1,
+                'city_id' => $cities['Москва'],
                 'address' => 'ул. Ленина, 10',
                 'lat' => 55.7558,
                 'long' => 37.6173,
@@ -20,7 +21,7 @@ class CinemasTableSeeder extends Seeder
                 'name' => 'Big City',
             ],
             [
-                'city_id' => 1,
+                'city_id' => $cities['Москва'],
                 'address' => 'пр. Мира, 25',
                 'lat' => 55.7642,
                 'long' => 37.6185,
@@ -29,7 +30,7 @@ class CinemasTableSeeder extends Seeder
                 'name' => 'Cinema City',
             ],
             [
-                'city_id' => 2,
+                'city_id' => $cities['Санкт-Петербург'],
                 'address' => 'ул. Пушкина, 5',
                 'lat' => 59.9343,
                 'long' => 30.3351,

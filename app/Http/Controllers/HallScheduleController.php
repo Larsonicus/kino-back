@@ -2,7 +2,9 @@
 
 namespace App\Http\Controllers;
 
+use App\Http\Resources\DeletedCountResource;
 use App\Http\Resources\HallScheduleResource;
+use App\Http\Resources\HallScheduleSummaryResource;
 use App\Models\HallSchedule;
 use Illuminate\Http\Request;
 
@@ -10,7 +12,7 @@ class HallScheduleController extends Controller
 {
     public function index()
     {
-        return HallSchedule::all();
+        return HallScheduleSummaryResource::collection(HallSchedule::all());
     }
 
     public function show($id)
@@ -26,7 +28,7 @@ class HallScheduleController extends Controller
             'hall_id' => 'required|integer',
         ]);
 
-        return HallSchedule::create($validated);
+        return new HallScheduleSummaryResource(HallSchedule::create($validated));
     }
 
     public function update(Request $request, $id)
@@ -38,11 +40,11 @@ class HallScheduleController extends Controller
         $schedule = HallSchedule::findOrFail($id);
         $schedule->update($validated);
 
-        return $schedule;
+        return new HallScheduleSummaryResource($schedule);
     }
 
     public function destroy($id)
     {
-        return HallSchedule::destroy($id);
+        return new DeletedCountResource(HallSchedule::destroy($id));
     }
 }

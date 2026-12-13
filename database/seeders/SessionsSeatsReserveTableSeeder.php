@@ -18,10 +18,9 @@ class SessionsSeatsReserveTableSeeder extends Seeder
             $countReserved = max(1, intval($allSeats->count() * 0.3));
             $reservedSeats = $allSeats->shuffle()->take($countReserved);
 
-            $existingSeatIds = $session->reservedSeats()->pluck('seat_id')->toArray();
-            $newSeatIds = $reservedSeats->pluck('id')->diff($existingSeatIds)->toArray();
-
-            $session->reservedSeats()->attach($newSeatIds);
+            $session->reservedSeats()->createMany(
+                $reservedSeats->map(fn ($seat) => ['seat_id' => $seat->id])
+            );
         }
     }
 }

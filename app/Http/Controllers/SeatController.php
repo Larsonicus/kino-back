@@ -2,6 +2,8 @@
 
 namespace App\Http\Controllers;
 
+use App\Http\Resources\MessageResource;
+use App\Http\Resources\SeatDetailResource;
 use App\Http\Resources\SeatResource;
 use App\Models\Seat;
 use Illuminate\Http\Request;
@@ -26,14 +28,14 @@ class SeatController extends Controller
 
         $seat = Seat::create($validated);
 
-        return response()->json($seat, 201);
+        return new SeatDetailResource($seat);
     }
 
     public function show($id)
     {
         $seat = Seat::with('hall')->findOrFail($id);
 
-        return response()->json($seat);
+        return new SeatDetailResource($seat);
     }
 
     public function update(Request $request, $id)
@@ -49,14 +51,14 @@ class SeatController extends Controller
 
         $seat->update($validated);
 
-        return response()->json($seat);
+        return new SeatDetailResource($seat);
     }
 
     public function destroy($id)
     {
-        $seat = Place::findOrFail($id);
+        $seat = Seat::findOrFail($id);
         $seat->delete();
 
-        return response()->json(['message' => 'Seat deleted']);
+        return new MessageResource('Seat deleted');
     }
 }

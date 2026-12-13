@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Http\Resources\CinemaScheduleSummaryResource;
 use App\Models\CinemaSchedule;
 use Illuminate\Http\Request;
 
@@ -9,14 +10,14 @@ class CinemaScheduleController extends Controller
 {
     public function index()
     {
-        return CinemaSchedule::all();
+        return CinemaScheduleSummaryResource::collection(CinemaSchedule::all());
     }
 
     public function show($id)
     {
         $schedule = CinemaSchedule::findOrFail($id);
 
-        return $schedule;
+        return new CinemaScheduleSummaryResource($schedule);
     }
 
     public function store(Request $request)
@@ -28,7 +29,7 @@ class CinemaScheduleController extends Controller
 
         $schedule = CinemaSchedule::create($validated);
 
-        return response()->json($schedule, 201);
+        return new CinemaScheduleSummaryResource($schedule);
     }
 
     public function update(Request $request, $id)
@@ -42,7 +43,7 @@ class CinemaScheduleController extends Controller
 
         $schedule->update($validated);
 
-        return response()->json($schedule);
+        return new CinemaScheduleSummaryResource($schedule);
     }
 
     public function destroy($id)
@@ -50,6 +51,6 @@ class CinemaScheduleController extends Controller
         $schedule = CinemaSchedule::findOrFail($id);
         $schedule->delete();
 
-        return response()->json(null, 204);
+        return response()->noContent();
     }
 }
