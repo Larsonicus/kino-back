@@ -7,24 +7,26 @@ use App\Http\Resources\MessageResource;
 use App\Http\Resources\OrderResource;
 use App\Models\HallSession;
 use App\Models\Order;
-use Carbon\Carbon;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Validation\ValidationException;
 
 class OrderController extends Controller
 {
+    private const RELATIONS = [
+        'session.hallSchedule.cinemaSchedule.schedule.movie',
+        'session.hallSchedule.cinemaSchedule.cinema.city',
+        'session.hallSchedule.cinemaSchedule.cinema.halls',
+        'session.hall',
+        'session.reservedSeats',
+        'reservedSeats.seat',
+    ];
+
     public function index()
     {
-        $user = Auth::user();
-
-        $orders = Order::with([
-            'session.hallSchedule.cinemaSchedule.schedule.movie',
-            'session.hallSchedule.cinemaSchedule.cinema',
-            'session.hall',
-            'reservedSeats.seat',
-        ])
-            ->where('user_id', $user->id)
+        $orders = Order::with(self::RELATIONS)
+            ->where('user_id', Auth::id())
             ->get();
 
         return OrderResource::collection($orders);
@@ -33,60 +35,45 @@ class OrderController extends Controller
     public function store(Request $request)
     {
         $data = OrderDto::fromRequest($request);
-        $user = Auth::user();
 
-        $hallSession = HallSession::with([
-            'hallSchedule.cinemaSchedule.schedule',
-            'hallSchedule.cinemaSchedule.cinema',
-            'hall',
-            'reservedSeats.seat',
-        ])->find($data->sessionId);
+        return DB::transaction(function () use ($data) {
+            $session = HallSession::lockForUpdate()->findOrFail($data->sessionId);
 
-        $sessionStart = Carbon::parse(
-            $hallSession->hallSchedule->cinemaSchedule->date.' '.$hallSession->start_time
-        );
+            if ($session->start_time->isPast()) {
+                return MessageResource::error('Нельзя купить места на прошедший сеанс', 422);
+            }
 
-        if ($sessionStart->lt(now())) {
-            return MessageResource::error('Нельзя купить места на прошедший сеанс', 422);
-        }
+            $seatCount = $session->hall->seats()->whereKey($data->seatIds)->count();
 
-        $alreadyReserved = $hallSession->reservedSeats()
-            ->whereIn('seat_id', $data->seatIds)
-            ->exists();
+            if ($seatCount !== count($data->seatIds)) {
+                throw ValidationException::withMessages([
+                    'seatIds' => 'Выбранные места не найдены в зале этого сеанса.',
+                ]);
+            }
 
-        if ($alreadyReserved) {
-            return MessageResource::error('Некоторые места уже забронированы', 422);
-        }
+            $reservedIds = $session->reservedSeats()
+                ->whereIn('seat_id', $data->seatIds)
+                ->pluck('seat_id');
 
-        $order = DB::transaction(function () use ($user, $hallSession, $data) {
+            if ($reservedIds->isNotEmpty()) {
+                return MessageResource::error('Некоторые места уже забронированы', 409, [
+                    'seatIds' => $reservedIds,
+                ]);
+            }
+
             $order = Order::create([
-                'user_id' => $user->id,
-                'session_id' => $hallSession->id,
+                'user_id' => Auth::id(),
+                'session_id' => $session->id,
             ]);
 
             foreach ($data->seatIds as $seatId) {
-                $seat = $hallSession->hall->seats()->find($seatId);
-
-                if (! $seat) {
-                    throw new \Exception("Место с ID $seatId не найдено в зале");
-                }
-
-                $hallSession->reservedSeats()->create([
+                $session->reservedSeats()->create([
                     'order_id' => $order->id,
                     'seat_id' => $seatId,
                 ]);
             }
 
-            return $order;
+            return new OrderResource($order->load(self::RELATIONS));
         });
-
-        $order->load([
-            'session.hallSchedule.cinemaSchedule.schedule.movie',
-            'session.hallSchedule.cinemaSchedule.cinema',
-            'session.hall',
-            'reservedSeats.seat',
-        ]);
-
-        return new OrderResource($order);
     }
 }

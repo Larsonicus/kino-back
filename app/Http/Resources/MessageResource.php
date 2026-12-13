@@ -8,9 +8,9 @@ use Illuminate\Http\Resources\Json\JsonResource;
 
 class MessageResource extends JsonResource
 {
-    public static function error(string $message, int $status): JsonResponse
+    public static function error(string $message, int $status, array $additional = []): JsonResponse
     {
-        return (new self($message))->response()->setStatusCode($status);
+        return (new self($message))->additional($additional)->response()->setStatusCode($status);
     }
 
     public function toArray(Request $request): array

@@ -19,9 +19,9 @@ class OrderDto
     public static function fromRequest(Request $request): self
     {
         $validated = $request->validate([
-            'sessionId' => 'required|exists:halls_sessions,id',
-            'seatIds' => 'required|array|min:1',
-            'seatIds.*' => 'integer',
+            'sessionId' => 'bail|required|integer:strict|min:1|exists:halls_sessions,id',
+            'seatIds' => 'required|array|list|min:1',
+            'seatIds.*' => 'bail|required|integer:strict|min:1|distinct',
         ]);
 
         return new self(
