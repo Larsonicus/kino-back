@@ -1,0 +1,416 @@
+label,run_id,attempt,job,step,seconds
+Базовая линия,47621676282,1,*,*,53.0
+Базовая линия,47621676282,1,pipeline,*,53.0
+Базовая линия,47621676282,1,pipeline,Checkout,1.0
+Базовая линия,47621676282,1,pipeline,Set up PHP,3.0
+Базовая линия,47621676282,1,pipeline,Install dependencies,6.0
+Базовая линия,47621676282,1,pipeline,Lint and format,1.0
+Базовая линия,47621676282,1,pipeline,Unit tests,0.0
+Базовая линия,47621676282,1,pipeline,Build Docker image,39.0
+Базовая линия,47621676282,1,pipeline,Post Checkout,0.0
+Базовая линия,47621676282,2,*,*,53.0
+Базовая линия,47621676282,2,pipeline,*,53.0
+Базовая линия,47621676282,2,pipeline,Checkout,1.0
+Базовая линия,47621676282,2,pipeline,Set up PHP,3.0
+Базовая линия,47621676282,2,pipeline,Install dependencies,4.0
+Базовая линия,47621676282,2,pipeline,Lint and format,1.0
+Базовая линия,47621676282,2,pipeline,Unit tests,1.0
+Базовая линия,47621676282,2,pipeline,Build Docker image,41.0
+Базовая линия,47621676282,2,pipeline,Post Checkout,0.0
+Базовая линия,47621676282,3,*,*,49.0
+Базовая линия,47621676282,3,pipeline,*,49.0
+Базовая линия,47621676282,3,pipeline,Checkout,1.0
+Базовая линия,47621676282,3,pipeline,Set up PHP,3.0
+Базовая линия,47621676282,3,pipeline,Install dependencies,5.0
+Базовая линия,47621676282,3,pipeline,Lint and format,0.0
+Базовая линия,47621676282,3,pipeline,Unit tests,1.0
+Базовая линия,47621676282,3,pipeline,Build Docker image,36.0
+Базовая линия,47621676282,3,pipeline,Post Checkout,0.0
+Базовая линия,47621676282,4,*,*,60.0
+Базовая линия,47621676282,4,pipeline,*,60.0
+Базовая линия,47621676282,4,pipeline,Checkout,1.0
+Базовая линия,47621676282,4,pipeline,Set up PHP,4.0
+Базовая линия,47621676282,4,pipeline,Install dependencies,6.0
+Базовая линия,47621676282,4,pipeline,Lint and format,1.0
+Базовая линия,47621676282,4,pipeline,Unit tests,0.0
+Базовая линия,47621676282,4,pipeline,Build Docker image,44.0
+Базовая линия,47621676282,4,pipeline,Post Checkout,0.0
+Базовая линия,47621676282,5,*,*,47.0
+Базовая линия,47621676282,5,pipeline,*,47.0
+Базовая линия,47621676282,5,pipeline,Checkout,1.0
+Базовая линия,47621676282,5,pipeline,Set up PHP,3.0
+Базовая линия,47621676282,5,pipeline,Install dependencies,5.0
+Базовая линия,47621676282,5,pipeline,Lint and format,1.0
+Базовая линия,47621676282,5,pipeline,Unit tests,0.0
+Базовая линия,47621676282,5,pipeline,Build Docker image,34.0
+Базовая линия,47621676282,5,pipeline,Post Checkout,0.0
+Кэш слоев Docker,47622989019,2,*,*,31.0
+Кэш слоев Docker,47622989019,2,pipeline,*,31.0
+Кэш слоев Docker,47622989019,2,pipeline,Checkout,1.0
+Кэш слоев Docker,47622989019,2,pipeline,Set up PHP,4.0
+Кэш слоев Docker,47622989019,2,pipeline,Install dependencies,6.0
+Кэш слоев Docker,47622989019,2,pipeline,Lint and format,1.0
+Кэш слоев Docker,47622989019,2,pipeline,Unit tests,1.0
+Кэш слоев Docker,47622989019,2,pipeline,Set up Docker Buildx,6.0
+Кэш слоев Docker,47622989019,2,pipeline,Build Docker image,4.0
+Кэш слоев Docker,47622989019,2,pipeline,Post Build Docker image,2.0
+Кэш слоев Docker,47622989019,2,pipeline,Post Set up Docker Buildx,1.0
+Кэш слоев Docker,47622989019,2,pipeline,Post Checkout,0.0
+Кэш слоев Docker,47622989019,3,*,*,40.0
+Кэш слоев Docker,47622989019,3,pipeline,*,40.0
+Кэш слоев Docker,47622989019,3,pipeline,Checkout,4.0
+Кэш слоев Docker,47622989019,3,pipeline,Set up PHP,3.0
+Кэш слоев Docker,47622989019,3,pipeline,Install dependencies,5.0
+Кэш слоев Docker,47622989019,3,pipeline,Lint and format,1.0
+Кэш слоев Docker,47622989019,3,pipeline,Unit tests,0.0
+Кэш слоев Docker,47622989019,3,pipeline,Set up Docker Buildx,12.0
+Кэш слоев Docker,47622989019,3,pipeline,Build Docker image,5.0
+Кэш слоев Docker,47622989019,3,pipeline,Post Build Docker image,1.0
+Кэш слоев Docker,47622989019,3,pipeline,Post Set up Docker Buildx,1.0
+Кэш слоев Docker,47622989019,3,pipeline,Post Checkout,0.0
+Кэш слоев Docker,47622989019,4,*,*,24.0
+Кэш слоев Docker,47622989019,4,pipeline,*,24.0
+Кэш слоев Docker,47622989019,4,pipeline,Checkout,0.0
+Кэш слоев Docker,47622989019,4,pipeline,Set up PHP,3.0
+Кэш слоев Docker,47622989019,4,pipeline,Install dependencies,4.0
+Кэш слоев Docker,47622989019,4,pipeline,Lint and format,1.0
+Кэш слоев Docker,47622989019,4,pipeline,Unit tests,1.0
+Кэш слоев Docker,47622989019,4,pipeline,Set up Docker Buildx,8.0
+Кэш слоев Docker,47622989019,4,pipeline,Build Docker image,2.0
+Кэш слоев Docker,47622989019,4,pipeline,Post Build Docker image,1.0
+Кэш слоев Docker,47622989019,4,pipeline,Post Set up Docker Buildx,1.0
+Кэш слоев Docker,47622989019,4,pipeline,Post Checkout,0.0
+Кэш слоев Docker,47622989019,5,*,*,38.0
+Кэш слоев Docker,47622989019,5,pipeline,*,38.0
+Кэш слоев Docker,47622989019,5,pipeline,Checkout,1.0
+Кэш слоев Docker,47622989019,5,pipeline,Set up PHP,3.0
+Кэш слоев Docker,47622989019,5,pipeline,Install dependencies,6.0
+Кэш слоев Docker,47622989019,5,pipeline,Lint and format,1.0
+Кэш слоев Docker,47622989019,5,pipeline,Unit tests,1.0
+Кэш слоев Docker,47622989019,5,pipeline,Set up Docker Buildx,12.0
+Кэш слоев Docker,47622989019,5,pipeline,Build Docker image,5.0
+Кэш слоев Docker,47622989019,5,pipeline,Post Build Docker image,1.0
+Кэш слоев Docker,47622989019,5,pipeline,Post Set up Docker Buildx,1.0
+Кэш слоев Docker,47622989019,5,pipeline,Post Checkout,0.0
+Кэш слоев Docker,47622989019,6,*,*,28.0
+Кэш слоев Docker,47622989019,6,pipeline,*,28.0
+Кэш слоев Docker,47622989019,6,pipeline,Checkout,0.0
+Кэш слоев Docker,47622989019,6,pipeline,Set up PHP,3.0
+Кэш слоев Docker,47622989019,6,pipeline,Install dependencies,5.0
+Кэш слоев Docker,47622989019,6,pipeline,Lint and format,1.0
+Кэш слоев Docker,47622989019,6,pipeline,Unit tests,1.0
+Кэш слоев Docker,47622989019,6,pipeline,Set up Docker Buildx,8.0
+Кэш слоев Docker,47622989019,6,pipeline,Build Docker image,3.0
+Кэш слоев Docker,47622989019,6,pipeline,Post Build Docker image,2.0
+Кэш слоев Docker,47622989019,6,pipeline,Post Set up Docker Buildx,0.0
+Кэш слоев Docker,47622989019,6,pipeline,Post Checkout,0.0
+Кэш composer,47623742200,2,*,*,30.0
+Кэш composer,47623742200,2,pipeline,*,30.0
+Кэш composer,47623742200,2,pipeline,Checkout,1.0
+Кэш composer,47623742200,2,pipeline,Set up PHP,3.0
+Кэш composer,47623742200,2,pipeline,Cache Composer dependencies,2.0
+Кэш composer,47623742200,2,pipeline,Install dependencies,1.0
+Кэш composer,47623742200,2,pipeline,Lint and format,1.0
+Кэш composer,47623742200,2,pipeline,Unit tests,0.0
+Кэш composer,47623742200,2,pipeline,Set up Docker Buildx,9.0
+Кэш composer,47623742200,2,pipeline,Build Docker image,4.0
+Кэш composer,47623742200,2,pipeline,Post Build Docker image,2.0
+Кэш composer,47623742200,2,pipeline,Post Set up Docker Buildx,1.0
+Кэш composer,47623742200,2,pipeline,Post Cache Composer dependencies,0.0
+Кэш composer,47623742200,2,pipeline,Post Checkout,0.0
+Кэш composer,47623742200,3,*,*,25.0
+Кэш composer,47623742200,3,pipeline,*,25.0
+Кэш composer,47623742200,3,pipeline,Checkout,1.0
+Кэш composer,47623742200,3,pipeline,Set up PHP,2.0
+Кэш composer,47623742200,3,pipeline,Cache Composer dependencies,2.0
+Кэш composer,47623742200,3,pipeline,Install dependencies,1.0
+Кэш composer,47623742200,3,pipeline,Lint and format,1.0
+Кэш composer,47623742200,3,pipeline,Unit tests,0.0
+Кэш composer,47623742200,3,pipeline,Set up Docker Buildx,9.0
+Кэш composer,47623742200,3,pipeline,Build Docker image,3.0
+Кэш composer,47623742200,3,pipeline,Post Build Docker image,1.0
+Кэш composer,47623742200,3,pipeline,Post Set up Docker Buildx,1.0
+Кэш composer,47623742200,3,pipeline,Post Cache Composer dependencies,0.0
+Кэш composer,47623742200,3,pipeline,Post Checkout,0.0
+Кэш composer,47623742200,4,*,*,21.0
+Кэш composer,47623742200,4,pipeline,*,21.0
+Кэш composer,47623742200,4,pipeline,Checkout,1.0
+Кэш composer,47623742200,4,pipeline,Set up PHP,3.0
+Кэш composer,47623742200,4,pipeline,Cache Composer dependencies,1.0
+Кэш composer,47623742200,4,pipeline,Install dependencies,1.0
+Кэш composer,47623742200,4,pipeline,Lint and format,1.0
+Кэш composer,47623742200,4,pipeline,Unit tests,1.0
+Кэш composer,47623742200,4,pipeline,Set up Docker Buildx,5.0
+Кэш composer,47623742200,4,pipeline,Build Docker image,2.0
+Кэш composer,47623742200,4,pipeline,Post Build Docker image,2.0
+Кэш composer,47623742200,4,pipeline,Post Set up Docker Buildx,0.0
+Кэш composer,47623742200,4,pipeline,Post Cache Composer dependencies,0.0
+Кэш composer,47623742200,4,pipeline,Post Checkout,1.0
+Кэш composer,47623742200,5,*,*,35.0
+Кэш composer,47623742200,5,pipeline,*,35.0
+Кэш composer,47623742200,5,pipeline,Checkout,1.0
+Кэш composer,47623742200,5,pipeline,Set up PHP,4.0
+Кэш composer,47623742200,5,pipeline,Cache Composer dependencies,3.0
+Кэш composer,47623742200,5,pipeline,Install dependencies,1.0
+Кэш composer,47623742200,5,pipeline,Lint and format,1.0
+Кэш composer,47623742200,5,pipeline,Unit tests,1.0
+Кэш composer,47623742200,5,pipeline,Set up Docker Buildx,10.0
+Кэш composer,47623742200,5,pipeline,Build Docker image,6.0
+Кэш composer,47623742200,5,pipeline,Post Build Docker image,1.0
+Кэш composer,47623742200,5,pipeline,Post Set up Docker Buildx,1.0
+Кэш composer,47623742200,5,pipeline,Post Cache Composer dependencies,0.0
+Кэш composer,47623742200,5,pipeline,Post Checkout,0.0
+Кэш composer,47623742200,6,*,*,21.0
+Кэш composer,47623742200,6,pipeline,*,21.0
+Кэш composer,47623742200,6,pipeline,Checkout,1.0
+Кэш composer,47623742200,6,pipeline,Set up PHP,2.0
+Кэш composer,47623742200,6,pipeline,Cache Composer dependencies,1.0
+Кэш composer,47623742200,6,pipeline,Install dependencies,2.0
+Кэш composer,47623742200,6,pipeline,Lint and format,1.0
+Кэш composer,47623742200,6,pipeline,Unit tests,1.0
+Кэш composer,47623742200,6,pipeline,Set up Docker Buildx,4.0
+Кэш composer,47623742200,6,pipeline,Build Docker image,3.0
+Кэш composer,47623742200,6,pipeline,Post Build Docker image,1.0
+Кэш composer,47623742200,6,pipeline,Post Set up Docker Buildx,1.0
+Кэш composer,47623742200,6,pipeline,Post Cache Composer dependencies,0.0
+Кэш composer,47623742200,6,pipeline,Post Checkout,0.0
+Параллельные job,47623745379,2,*,*,25.0
+Параллельные job,47623745379,2,lint,*,13.0
+Параллельные job,47623745379,2,lint,Checkout,1.0
+Параллельные job,47623745379,2,lint,Set up PHP,3.0
+Параллельные job,47623745379,2,lint,Cache Composer dependencies,2.0
+Параллельные job,47623745379,2,lint,Install dependencies,1.0
+Параллельные job,47623745379,2,lint,Lint and format,1.0
+Параллельные job,47623745379,2,lint,Post Cache Composer dependencies,0.0
+Параллельные job,47623745379,2,lint,Post Checkout,1.0
+Параллельные job,47623745379,2,docker,*,24.0
+Параллельные job,47623745379,2,docker,Checkout,1.0
+Параллельные job,47623745379,2,docker,Set up Docker Buildx,10.0
+Параллельные job,47623745379,2,docker,Build Docker image,5.0
+Параллельные job,47623745379,2,docker,Post Build Docker image,2.0
+Параллельные job,47623745379,2,docker,Post Set up Docker Buildx,0.0
+Параллельные job,47623745379,2,docker,Post Checkout,0.0
+Параллельные job,47623745379,2,test,*,10.0
+Параллельные job,47623745379,2,test,Checkout,0.0
+Параллельные job,47623745379,2,test,Set up PHP,3.0
+Параллельные job,47623745379,2,test,Cache Composer dependencies,1.0
+Параллельные job,47623745379,2,test,Install dependencies,2.0
+Параллельные job,47623745379,2,test,Unit tests,0.0
+Параллельные job,47623745379,2,test,Post Cache Composer dependencies,1.0
+Параллельные job,47623745379,2,test,Post Checkout,0.0
+Параллельные job,47623745379,3,*,*,18.0
+Параллельные job,47623745379,3,test,*,14.0
+Параллельные job,47623745379,3,test,Checkout,4.0
+Параллельные job,47623745379,3,test,Set up PHP,2.0
+Параллельные job,47623745379,3,test,Cache Composer dependencies,1.0
+Параллельные job,47623745379,3,test,Install dependencies,1.0
+Параллельные job,47623745379,3,test,Unit tests,1.0
+Параллельные job,47623745379,3,test,Post Cache Composer dependencies,0.0
+Параллельные job,47623745379,3,test,Post Checkout,0.0
+Параллельные job,47623745379,3,lint,*,11.0
+Параллельные job,47623745379,3,lint,Checkout,1.0
+Параллельные job,47623745379,3,lint,Set up PHP,2.0
+Параллельные job,47623745379,3,lint,Cache Composer dependencies,2.0
+Параллельные job,47623745379,3,lint,Install dependencies,1.0
+Параллельные job,47623745379,3,lint,Lint and format,1.0
+Параллельные job,47623745379,3,lint,Post Cache Composer dependencies,0.0
+Параллельные job,47623745379,3,lint,Post Checkout,0.0
+Параллельные job,47623745379,3,docker,*,18.0
+Параллельные job,47623745379,3,docker,Checkout,2.0
+Параллельные job,47623745379,3,docker,Set up Docker Buildx,9.0
+Параллельные job,47623745379,3,docker,Build Docker image,2.0
+Параллельные job,47623745379,3,docker,Post Build Docker image,1.0
+Параллельные job,47623745379,3,docker,Post Set up Docker Buildx,1.0
+Параллельные job,47623745379,3,docker,Post Checkout,0.0
+Параллельные job,47623745379,4,*,*,18.0
+Параллельные job,47623745379,4,docker,*,18.0
+Параллельные job,47623745379,4,docker,Checkout,0.0
+Параллельные job,47623745379,4,docker,Set up Docker Buildx,7.0
+Параллельные job,47623745379,4,docker,Build Docker image,5.0
+Параллельные job,47623745379,4,docker,Post Build Docker image,1.0
+Параллельные job,47623745379,4,docker,Post Set up Docker Buildx,0.0
+Параллельные job,47623745379,4,docker,Post Checkout,1.0
+Параллельные job,47623745379,4,lint,*,10.0
+Параллельные job,47623745379,4,lint,Checkout,0.0
+Параллельные job,47623745379,4,lint,Set up PHP,3.0
+Параллельные job,47623745379,4,lint,Cache Composer dependencies,1.0
+Параллельные job,47623745379,4,lint,Install dependencies,1.0
+Параллельные job,47623745379,4,lint,Lint and format,1.0
+Параллельные job,47623745379,4,lint,Post Cache Composer dependencies,0.0
+Параллельные job,47623745379,4,lint,Post Checkout,0.0
+Параллельные job,47623745379,4,test,*,13.0
+Параллельные job,47623745379,4,test,Checkout,1.0
+Параллельные job,47623745379,4,test,Set up PHP,3.0
+Параллельные job,47623745379,4,test,Cache Composer dependencies,2.0
+Параллельные job,47623745379,4,test,Install dependencies,1.0
+Параллельные job,47623745379,4,test,Unit tests,1.0
+Параллельные job,47623745379,4,test,Post Cache Composer dependencies,0.0
+Параллельные job,47623745379,4,test,Post Checkout,0.0
+Параллельные job,47623745379,5,*,*,22.0
+Параллельные job,47623745379,5,lint,*,10.0
+Параллельные job,47623745379,5,lint,Checkout,1.0
+Параллельные job,47623745379,5,lint,Set up PHP,3.0
+Параллельные job,47623745379,5,lint,Cache Composer dependencies,1.0
+Параллельные job,47623745379,5,lint,Install dependencies,1.0
+Параллельные job,47623745379,5,lint,Lint and format,2.0
+Параллельные job,47623745379,5,lint,Post Cache Composer dependencies,0.0
+Параллельные job,47623745379,5,lint,Post Checkout,0.0
+Параллельные job,47623745379,5,test,*,10.0
+Параллельные job,47623745379,5,test,Checkout,1.0
+Параллельные job,47623745379,5,test,Set up PHP,3.0
+Параллельные job,47623745379,5,test,Cache Composer dependencies,1.0
+Параллельные job,47623745379,5,test,Install dependencies,2.0
+Параллельные job,47623745379,5,test,Unit tests,0.0
+Параллельные job,47623745379,5,test,Post Cache Composer dependencies,1.0
+Параллельные job,47623745379,5,test,Post Checkout,0.0
+Параллельные job,47623745379,5,docker,*,21.0
+Параллельные job,47623745379,5,docker,Checkout,1.0
+Параллельные job,47623745379,5,docker,Set up Docker Buildx,7.0
+Параллельные job,47623745379,5,docker,Build Docker image,5.0
+Параллельные job,47623745379,5,docker,Post Build Docker image,2.0
+Параллельные job,47623745379,5,docker,Post Set up Docker Buildx,1.0
+Параллельные job,47623745379,5,docker,Post Checkout,0.0
+Параллельные job,47623745379,6,*,*,22.0
+Параллельные job,47623745379,6,lint,*,12.0
+Параллельные job,47623745379,6,lint,Checkout,0.0
+Параллельные job,47623745379,6,lint,Set up PHP,3.0
+Параллельные job,47623745379,6,lint,Cache Composer dependencies,2.0
+Параллельные job,47623745379,6,lint,Install dependencies,1.0
+Параллельные job,47623745379,6,lint,Lint and format,1.0
+Параллельные job,47623745379,6,lint,Post Cache Composer dependencies,0.0
+Параллельные job,47623745379,6,lint,Post Checkout,0.0
+Параллельные job,47623745379,6,test,*,13.0
+Параллельные job,47623745379,6,test,Checkout,2.0
+Параллельные job,47623745379,6,test,Set up PHP,2.0
+Параллельные job,47623745379,6,test,Cache Composer dependencies,2.0
+Параллельные job,47623745379,6,test,Install dependencies,2.0
+Параллельные job,47623745379,6,test,Unit tests,0.0
+Параллельные job,47623745379,6,test,Post Cache Composer dependencies,0.0
+Параллельные job,47623745379,6,test,Post Checkout,0.0
+Параллельные job,47623745379,6,docker,*,22.0
+Параллельные job,47623745379,6,docker,Checkout,1.0
+Параллельные job,47623745379,6,docker,Set up Docker Buildx,9.0
+Параллельные job,47623745379,6,docker,Build Docker image,5.0
+Параллельные job,47623745379,6,docker,Post Build Docker image,2.0
+Параллельные job,47623745379,6,docker,Post Set up Docker Buildx,0.0
+Параллельные job,47623745379,6,docker,Post Checkout,0.0
+Concurrency,47623790656,2,*,*,17.0
+Concurrency,47623790656,2,docker,*,13.0
+Concurrency,47623790656,2,docker,Checkout,1.0
+Concurrency,47623790656,2,docker,Set up Docker Buildx,5.0
+Concurrency,47623790656,2,docker,Build Docker image,2.0
+Concurrency,47623790656,2,docker,Post Build Docker image,2.0
+Concurrency,47623790656,2,docker,Post Set up Docker Buildx,0.0
+Concurrency,47623790656,2,docker,Post Checkout,1.0
+Concurrency,47623790656,2,lint,*,13.0
+Concurrency,47623790656,2,lint,Checkout,1.0
+Concurrency,47623790656,2,lint,Set up PHP,2.0
+Concurrency,47623790656,2,lint,Cache Composer dependencies,1.0
+Concurrency,47623790656,2,lint,Install dependencies,5.0
+Concurrency,47623790656,2,lint,Lint and format,1.0
+Concurrency,47623790656,2,lint,Post Cache Composer dependencies,0.0
+Concurrency,47623790656,2,lint,Post Checkout,0.0
+Concurrency,47623790656,2,test,*,17.0
+Concurrency,47623790656,2,test,Checkout,1.0
+Concurrency,47623790656,2,test,Set up PHP,4.0
+Concurrency,47623790656,2,test,Cache Composer dependencies,0.0
+Concurrency,47623790656,2,test,Install dependencies,7.0
+Concurrency,47623790656,2,test,Unit tests,0.0
+Concurrency,47623790656,2,test,Post Cache Composer dependencies,1.0
+Concurrency,47623790656,2,test,Post Checkout,0.0
+Concurrency,47623790656,3,*,*,18.0
+Concurrency,47623790656,3,lint,*,18.0
+Concurrency,47623790656,3,lint,Checkout,5.0
+Concurrency,47623790656,3,lint,Set up PHP,3.0
+Concurrency,47623790656,3,lint,Cache Composer dependencies,0.0
+Concurrency,47623790656,3,lint,Install dependencies,4.0
+Concurrency,47623790656,3,lint,Lint and format,1.0
+Concurrency,47623790656,3,lint,Post Cache Composer dependencies,1.0
+Concurrency,47623790656,3,lint,Post Checkout,1.0
+Concurrency,47623790656,3,test,*,12.0
+Concurrency,47623790656,3,test,Checkout,1.0
+Concurrency,47623790656,3,test,Set up PHP,3.0
+Concurrency,47623790656,3,test,Cache Composer dependencies,0.0
+Concurrency,47623790656,3,test,Install dependencies,5.0
+Concurrency,47623790656,3,test,Unit tests,0.0
+Concurrency,47623790656,3,test,Post Cache Composer dependencies,1.0
+Concurrency,47623790656,3,test,Post Checkout,0.0
+Concurrency,47623790656,3,docker,*,17.0
+Concurrency,47623790656,3,docker,Checkout,1.0
+Concurrency,47623790656,3,docker,Set up Docker Buildx,8.0
+Concurrency,47623790656,3,docker,Build Docker image,3.0
+Concurrency,47623790656,3,docker,Post Build Docker image,1.0
+Concurrency,47623790656,3,docker,Post Set up Docker Buildx,1.0
+Concurrency,47623790656,3,docker,Post Checkout,0.0
+Concurrency,47623790656,4,*,*,21.0
+Concurrency,47623790656,4,test,*,20.0
+Concurrency,47623790656,4,test,Checkout,4.0
+Concurrency,47623790656,4,test,Set up PHP,3.0
+Concurrency,47623790656,4,test,Cache Composer dependencies,0.0
+Concurrency,47623790656,4,test,Install dependencies,5.0
+Concurrency,47623790656,4,test,Unit tests,1.0
+Concurrency,47623790656,4,test,Post Cache Composer dependencies,0.0
+Concurrency,47623790656,4,test,Post Checkout,0.0
+Concurrency,47623790656,4,docker,*,19.0
+Concurrency,47623790656,4,docker,Checkout,0.0
+Concurrency,47623790656,4,docker,Set up Docker Buildx,6.0
+Concurrency,47623790656,4,docker,Build Docker image,5.0
+Concurrency,47623790656,4,docker,Post Build Docker image,2.0
+Concurrency,47623790656,4,docker,Post Set up Docker Buildx,0.0
+Concurrency,47623790656,4,docker,Post Checkout,1.0
+Concurrency,47623790656,4,lint,*,18.0
+Concurrency,47623790656,4,lint,Checkout,3.0
+Concurrency,47623790656,4,lint,Set up PHP,3.0
+Concurrency,47623790656,4,lint,Cache Composer dependencies,0.0
+Concurrency,47623790656,4,lint,Install dependencies,5.0
+Concurrency,47623790656,4,lint,Lint and format,1.0
+Concurrency,47623790656,4,lint,Post Cache Composer dependencies,1.0
+Concurrency,47623790656,4,lint,Post Checkout,0.0
+Concurrency,47623790656,5,*,*,18.0
+Concurrency,47623790656,5,lint,*,16.0
+Concurrency,47623790656,5,lint,Checkout,4.0
+Concurrency,47623790656,5,lint,Set up PHP,3.0
+Concurrency,47623790656,5,lint,Cache Composer dependencies,0.0
+Concurrency,47623790656,5,lint,Install dependencies,4.0
+Concurrency,47623790656,5,lint,Lint and format,1.0
+Concurrency,47623790656,5,lint,Post Cache Composer dependencies,0.0
+Concurrency,47623790656,5,lint,Post Checkout,0.0
+Concurrency,47623790656,5,docker,*,18.0
+Concurrency,47623790656,5,docker,Checkout,0.0
+Concurrency,47623790656,5,docker,Set up Docker Buildx,7.0
+Concurrency,47623790656,5,docker,Build Docker image,4.0
+Concurrency,47623790656,5,docker,Post Build Docker image,1.0
+Concurrency,47623790656,5,docker,Post Set up Docker Buildx,1.0
+Concurrency,47623790656,5,docker,Post Checkout,0.0
+Concurrency,47623790656,5,test,*,15.0
+Concurrency,47623790656,5,test,Checkout,1.0
+Concurrency,47623790656,5,test,Set up PHP,3.0
+Concurrency,47623790656,5,test,Cache Composer dependencies,0.0
+Concurrency,47623790656,5,test,Install dependencies,6.0
+Concurrency,47623790656,5,test,Unit tests,0.0
+Concurrency,47623790656,5,test,Post Cache Composer dependencies,1.0
+Concurrency,47623790656,5,test,Post Checkout,0.0
+Concurrency,47623790656,6,*,*,14.0
+Concurrency,47623790656,6,test,*,12.0
+Concurrency,47623790656,6,test,Checkout,0.0
+Concurrency,47623790656,6,test,Set up PHP,3.0
+Concurrency,47623790656,6,test,Cache Composer dependencies,0.0
+Concurrency,47623790656,6,test,Install dependencies,5.0
+Concurrency,47623790656,6,test,Unit tests,0.0
+Concurrency,47623790656,6,test,Post Cache Composer dependencies,1.0
+Concurrency,47623790656,6,test,Post Checkout,0.0
+Concurrency,47623790656,6,docker,*,13.0
+Concurrency,47623790656,6,docker,Checkout,1.0
+Concurrency,47623790656,6,docker,Set up Docker Buildx,4.0
+Concurrency,47623790656,6,docker,Build Docker image,2.0
+Concurrency,47623790656,6,docker,Post Build Docker image,2.0
+Concurrency,47623790656,6,docker,Post Set up Docker Buildx,0.0
+Concurrency,47623790656,6,docker,Post Checkout,1.0
+Concurrency,47623790656,6,lint,*,14.0
+Concurrency,47623790656,6,lint,Checkout,1.0
+Concurrency,47623790656,6,lint,Set up PHP,2.0
+Concurrency,47623790656,6,lint,Cache Composer dependencies,1.0
+Concurrency,47623790656,6,lint,Install dependencies,5.0
+Concurrency,47623790656,6,lint,Lint and format,1.0
+Concurrency,47623790656,6,lint,Post Cache Composer dependencies,0.0
+Concurrency,47623790656,6,lint,Post Checkout,1.0
