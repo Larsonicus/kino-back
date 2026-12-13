@@ -28,7 +28,11 @@ class OrderController extends Controller
     public function index()
     {
         $orders = Order::with(self::RELATIONS)
-            ->where('user_id', Auth::id())
+            ->select('orders.*')
+            ->join('halls_sessions', 'halls_sessions.id', '=', 'orders.session_id')
+            ->where('orders.user_id', Auth::id())
+            ->orderBy('halls_sessions.start_time')
+            ->orderBy('orders.id')
             ->get();
 
         return OrderResource::collection($orders);
