@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Dto\OrderDto;
+use App\Http\Resources\MessageResource;
 use App\Http\Resources\OrderResource;
 use App\Models\HallSession;
 use App\Models\Order;
@@ -46,9 +47,7 @@ class OrderController extends Controller
         );
 
         if ($sessionStart->lt(now())) {
-            return response()->json([
-                'message' => 'Нельзя купить места на прошедший сеанс',
-            ], 422);
+            return MessageResource::error('Нельзя купить места на прошедший сеанс', 422);
         }
 
         $alreadyReserved = $hallSession->reservedSeats()
@@ -56,9 +55,7 @@ class OrderController extends Controller
             ->exists();
 
         if ($alreadyReserved) {
-            return response()->json([
-                'message' => 'Некоторые места уже забронированы',
-            ], 422);
+            return MessageResource::error('Некоторые места уже забронированы', 422);
         }
 
         $order = DB::transaction(function () use ($user, $hallSession, $data) {

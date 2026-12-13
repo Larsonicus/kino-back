@@ -5,10 +5,10 @@ namespace App\Http\Controllers;
 use App\Dto\LoginDto;
 use App\Dto\RegisterDto;
 use App\Http\Resources\AuthResource;
+use App\Http\Resources\MessageResource;
 use App\Http\Resources\UserResource;
 use App\Services\AuthService;
 use Illuminate\Auth\AuthenticationException;
-use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 
 class AuthController extends Controller
@@ -38,11 +38,11 @@ class AuthController extends Controller
         return new AuthResource($response);
     }
 
-    public function logout(): JsonResponse
+    public function logout(): MessageResource
     {
         $this->authService->logout(auth()->user());
 
-        return response()->json(['message' => 'Successfully logged out']);
+        return new MessageResource('Successfully logged out');
     }
 
     public function me(): UserResource

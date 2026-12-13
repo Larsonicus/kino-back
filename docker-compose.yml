@@ -16,6 +16,7 @@ services:
       DB_USERNAME: ${DB_USERNAME:-kino}
       DB_PASSWORD: ${DB_PASSWORD:-kino}
       JWT_SECRET: ${JWT_SECRET:-}
+      JWT_ACCESS_TTL:
       CACHE_STORE: database
       SESSION_DRIVER: database
       QUEUE_CONNECTION: database

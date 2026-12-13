@@ -2,26 +2,20 @@
 
 namespace App\Http\Controllers;
 
-use Illuminate\Http\JsonResponse;
+use App\Http\Resources\HealthResource;
 use Illuminate\Support\Facades\DB;
 use Throwable;
 
 class HealthController extends Controller
 {
-    public function __invoke(): JsonResponse
+    public function __invoke(): HealthResource
     {
         try {
             DB::select('select 1');
         } catch (Throwable) {
-            return response()->json([
-                'status' => 'fail',
-                'database' => 'unavailable',
-            ], 503);
+            return new HealthResource(false);
         }
 
-        return response()->json([
-            'status' => 'ok',
-            'database' => 'ok',
-        ]);
+        return new HealthResource(true);
     }
 }

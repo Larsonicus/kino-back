@@ -2,6 +2,8 @@
 
 namespace App\Http\Controllers;
 
+use App\Http\Resources\MessageResource;
+use App\Http\Resources\MovieDetailResource;
 use App\Models\Movie;
 use Illuminate\Http\Request;
 
@@ -9,7 +11,7 @@ class MovieController extends Controller
 {
     public function index()
     {
-        return response()->json(Movie::all());
+        return MovieDetailResource::collection(Movie::all());
     }
 
     public function store(Request $request)
@@ -27,14 +29,14 @@ class MovieController extends Controller
 
         $movie = Movie::create($data);
 
-        return response()->json($movie, 201);
+        return new MovieDetailResource($movie);
     }
 
     public function show($id)
     {
         $movie = Movie::findOrFail($id);
 
-        return response()->json($movie);
+        return new MovieDetailResource($movie);
     }
 
     public function update(Request $request, $id)
@@ -54,7 +56,7 @@ class MovieController extends Controller
 
         $movie->update($data);
 
-        return response()->json($movie);
+        return new MovieDetailResource($movie);
     }
 
     public function destroy($id)
@@ -62,6 +64,6 @@ class MovieController extends Controller
         $movie = Movie::findOrFail($id);
         $movie->delete();
 
-        return response()->json(['message' => 'Movie deleted successfully.']);
+        return new MessageResource('Movie deleted successfully.');
     }
 }

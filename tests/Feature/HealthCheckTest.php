@@ -12,7 +12,7 @@ class HealthCheckTest extends TestCase
     {
         $this->getJson('/api/health')
             ->assertOk()
-            ->assertExactJson(['status' => 'ok', 'database' => 'ok']);
+            ->assertExactJson(['data' => ['status' => 'ok', 'database' => 'ok']]);
     }
 
     public function test_reports_unavailable_when_database_fails(): void
@@ -21,6 +21,6 @@ class HealthCheckTest extends TestCase
 
         $this->getJson('/api/health')
             ->assertStatus(503)
-            ->assertExactJson(['status' => 'fail', 'database' => 'unavailable']);
+            ->assertExactJson(['data' => null, 'status' => 'fail', 'database' => 'unavailable']);
     }
 }

@@ -3,7 +3,9 @@
 namespace App\Http\Controllers;
 
 use App\Dto\GetSchedulesDto;
+use App\Http\Resources\MessageResource;
 use App\Http\Resources\ScheduleResource;
+use App\Http\Resources\ScheduleSummaryResource;
 use App\Models\Schedule;
 use Illuminate\Http\Request;
 
@@ -48,14 +50,14 @@ class ScheduleController extends Controller
 
         $schedule = Schedule::create($data);
 
-        return response()->json($schedule, 201);
+        return new ScheduleSummaryResource($schedule);
     }
 
     public function show($id)
     {
         $schedule = Schedule::findOrFail($id);
 
-        return response()->json($schedule);
+        return new ScheduleSummaryResource($schedule);
     }
 
     public function update(Request $request, $id)
@@ -69,7 +71,7 @@ class ScheduleController extends Controller
 
         $schedule->update($data);
 
-        return response()->json($schedule);
+        return new ScheduleSummaryResource($schedule);
     }
 
     public function destroy($id)
@@ -77,6 +79,6 @@ class ScheduleController extends Controller
         $schedule = Schedule::findOrFail($id);
         $schedule->delete();
 
-        return response()->json(['message' => 'Movie deleted successfully.']);
+        return new MessageResource('Movie deleted successfully.');
     }
 }
