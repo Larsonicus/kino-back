@@ -13,6 +13,10 @@ class Seat extends Model
         'hall_id',
     ];
 
+    protected $casts = [
+        'price' => 'integer',
+    ];
+
     public function hall()
     {
         return $this->belongsTo(Hall::class);

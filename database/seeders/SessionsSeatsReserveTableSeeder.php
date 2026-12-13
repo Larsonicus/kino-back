@@ -3,19 +3,24 @@
 namespace Database\Seeders;
 
 use App\Models\HallSession;
+use App\Models\Seat;
 use Illuminate\Database\Seeder;
 
 class SessionsSeatsReserveTableSeeder extends Seeder
 {
     public function run(): void
     {
-        $session = HallSession::whereDate('start_time', today()->addDay())
-            ->orderBy('start_time')
-            ->orderBy('id')
-            ->firstOrFail();
+        $sessions = HallSession::all();
 
-        $seat = $session->hall->seats()->where('row', 1)->where('col', 5)->firstOrFail();
+        foreach ($sessions as $session) {
+            $allSeats = Seat::where('hall_id', $session->hall_id)->get();
 
-        $session->reservedSeats()->create(['seat_id' => $seat->id]);
+            $countReserved = max(1, intval($allSeats->count() * 0.3));
+            $reservedSeats = $allSeats->shuffle()->take($countReserved);
+
+            $session->reservedSeats()->createMany(
+                $reservedSeats->map(fn ($seat) => ['seat_id' => $seat->id])
+            );
+        }
     }
 }

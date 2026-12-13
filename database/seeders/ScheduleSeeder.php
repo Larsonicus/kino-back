@@ -15,29 +15,33 @@ class ScheduleSeeder extends Seeder
         $movies = Movie::orderBy('id')->pluck('id');
         $cinemas = Cinema::with('halls')->orderBy('id')->get();
 
-        // На послезавтра оставляем афишу пустой.
         foreach ([0, 1, 3, 4, 5, 6] as $offset) {
-            $date = $today->addDays($offset);
             $schedule = Schedule::create([
-                'date' => $date->toDateString(),
+                'date' => $today->addDays($offset)->toDateString(),
                 'movie_id' => $movies[$offset % $movies->count()],
             ]);
 
             foreach ($cinemas as $cinema) {
-                $cinemaSchedule = $schedule->cinemaSchedules()->create(['cinema_id' => $cinema->id]);
+                $this->seedCinemaSchedule($schedule, $cinema);
+            }
+        }
+    }
 
-                foreach ($cinema->halls as $hall) {
-                    $hallSchedule = $cinemaSchedule->hallSchedules()->create(['hall_id' => $hall->id]);
+    private function seedCinemaSchedule(Schedule $schedule, Cinema $cinema): void
+    {
+        $date = $schedule->date->toImmutable();
+        $cinemaSchedule = $schedule->cinemaSchedules()->create(['cinema_id' => $cinema->id]);
 
-                    foreach ([16, 19] as $hour) {
-                        $start = $date->setTime($hour, 0);
-                        $hallSchedule->sessions()->create([
-                            'hall_id' => $hall->id,
-                            'start_time' => $start,
-                            'end_time' => $start->addHours(2),
-                        ]);
-                    }
-                }
+        foreach ($cinema->halls as $hall) {
+            $hallSchedule = $cinemaSchedule->hallSchedules()->create(['hall_id' => $hall->id]);
+
+            foreach ([16, 19] as $hour) {
+                $start = $date->setTime($hour, 0);
+                $hallSchedule->sessions()->create([
+                    'hall_id' => $hall->id,
+                    'start_time' => $start,
+                    'end_time' => $start->addHours(2),
+                ]);
             }
         }
     }
