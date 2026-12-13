@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Dto\OrderDto;
+use App\Exceptions\SeatReservationConflict;
 use App\Http\Resources\MessageResource;
 use App\Http\Resources\OrderResource;
 use App\Models\HallSession;
@@ -63,30 +64,58 @@ class OrderController extends Controller
                     'session_id' => $session->id,
                 ]);
 
-                $reservations = collect($data->seatIds)->sort()->map(fn ($seatId) => [
-                    'session_id' => $session->id,
-                    'order_id' => $order->id,
-                    'seat_id' => $seatId,
-                    'created_at' => $order->created_at,
-                    'updated_at' => $order->updated_at,
-                ]);
-
-                SessionSeatReserve::insert($reservations->all());
+                $this->reserveSeats($order, $data->seatIds);
 
                 return new OrderResource($order->load(self::RELATIONS));
             });
-        } catch (UniqueConstraintViolationException $e) {
+        } catch (SeatReservationConflict) {
             $reservedIds = SessionSeatReserve::where('session_id', $data->sessionId)
                 ->whereIn('seat_id', $data->seatIds)
                 ->pluck('seat_id');
 
-            if ($reservedIds->isEmpty()) {
-                throw $e;
+            $message = $reservedIds->isEmpty()
+                ? 'Занятость мест изменилась. Обновите схему зала.'
+                : 'Некоторые места уже забронированы';
+
+            return MessageResource::error($message, 409, ['seatIds' => $reservedIds]);
+        }
+    }
+
+    public function destroy(string $ticketNumber)
+    {
+        abort_unless(filter_var($ticketNumber, FILTER_VALIDATE_INT), 404);
+
+        return DB::transaction(function () use ($ticketNumber) {
+            $order = Order::lockForUpdate()->findOrFail($ticketNumber);
+
+            if ($order->user_id !== Auth::id()) {
+                return MessageResource::error('Нельзя отменить чужой заказ.', 403);
             }
 
-            return MessageResource::error('Некоторые места уже забронированы', 409, [
-                'seatIds' => $reservedIds,
-            ]);
+            if (! $order->session->start_time->isFuture()) {
+                return MessageResource::error('Сеанс уже начался.', 422);
+            }
+
+            $order->delete();
+
+            return response()->noContent();
+        });
+    }
+
+    private function reserveSeats(Order $order, array $seatIds): void
+    {
+        $reservations = collect($seatIds)->sort()->map(fn ($seatId) => [
+            'session_id' => $order->session_id,
+            'order_id' => $order->id,
+            'seat_id' => $seatId,
+            'created_at' => $order->created_at,
+            'updated_at' => $order->updated_at,
+        ]);
+
+        try {
+            SessionSeatReserve::insert($reservations->all());
+        } catch (UniqueConstraintViolationException $e) {
+            throw new SeatReservationConflict(previous: $e);
         }
     }
 }
