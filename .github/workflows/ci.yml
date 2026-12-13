@@ -21,6 +21,12 @@ jobs:
           coverage: none
           tools: composer:v2
 
+      - name: Cache Composer dependencies
+        uses: actions/cache@v4
+        with:
+          path: vendor
+          key: composer-${{ runner.os }}-php8.4-${{ hashFiles('composer.lock') }}
+
       - name: Install dependencies
         run: composer install --no-interaction --no-progress --prefer-dist
 
