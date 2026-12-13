@@ -7,6 +7,8 @@ use App\Http\Resources\MessageResource;
 use App\Http\Resources\OrderResource;
 use App\Models\HallSession;
 use App\Models\Order;
+use App\Models\SessionSeatReserve;
+use Illuminate\Database\UniqueConstraintViolationException;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
@@ -36,44 +38,53 @@ class OrderController extends Controller
     {
         $data = OrderDto::fromRequest($request);
 
-        return DB::transaction(function () use ($data) {
-            $session = HallSession::lockForUpdate()->findOrFail($data->sessionId);
+        $session = HallSession::findOrFail($data->sessionId);
 
-            if ($session->start_time->isPast()) {
-                return MessageResource::error('Нельзя купить места на прошедший сеанс', 422);
-            }
+        if ($session->start_time->isPast()) {
+            return MessageResource::error('Нельзя купить места на прошедший сеанс', 422);
+        }
 
-            $seatCount = $session->hall->seats()->whereKey($data->seatIds)->count();
+        $seatCount = $session->hall->seats()->whereKey($data->seatIds)->count();
 
-            if ($seatCount !== count($data->seatIds)) {
-                throw ValidationException::withMessages([
-                    'seatIds' => 'Выбранные места не найдены в зале этого сеанса.',
+        if ($seatCount !== count($data->seatIds)) {
+            throw ValidationException::withMessages([
+                'seatIds' => 'Выбранные места не найдены в зале этого сеанса.',
+            ]);
+        }
+
+        try {
+            $order = DB::transaction(function () use ($session, $data) {
+                $order = Order::create([
+                    'user_id' => Auth::id(),
+                    'session_id' => $session->id,
                 ]);
-            }
 
+                $reservations = collect($data->seatIds)->sort()->map(fn ($seatId) => [
+                    'session_id' => $session->id,
+                    'order_id' => $order->id,
+                    'seat_id' => $seatId,
+                    'created_at' => $order->created_at,
+                    'updated_at' => $order->updated_at,
+                ]);
+
+                SessionSeatReserve::insert($reservations->all());
+
+                return $order;
+            });
+        } catch (UniqueConstraintViolationException $e) {
             $reservedIds = $session->reservedSeats()
                 ->whereIn('seat_id', $data->seatIds)
                 ->pluck('seat_id');
 
-            if ($reservedIds->isNotEmpty()) {
-                return MessageResource::error('Некоторые места уже забронированы', 409, [
-                    'seatIds' => $reservedIds,
-                ]);
+            if ($reservedIds->isEmpty()) {
+                throw $e;
             }
 
-            $order = Order::create([
-                'user_id' => Auth::id(),
-                'session_id' => $session->id,
+            return MessageResource::error('Некоторые места уже забронированы', 409, [
+                'seatIds' => $reservedIds,
             ]);
+        }
 
-            foreach ($data->seatIds as $seatId) {
-                $session->reservedSeats()->create([
-                    'order_id' => $order->id,
-                    'seat_id' => $seatId,
-                ]);
-            }
-
-            return new OrderResource($order->load(self::RELATIONS));
-        });
+        return new OrderResource($order->load(self::RELATIONS));
     }
 }
