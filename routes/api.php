@@ -90,6 +90,7 @@ Route::middleware(['auth:api', 'permission:manage schedule'])->group(function ()
 Route::middleware('auth:api')->group(function () {
     Route::post('/order', [OrderController::class, 'store']);
     Route::get('/order', [OrderController::class, 'index']);
+    Route::delete('/order/{ticketNumber}', [OrderController::class, 'destroy'])->whereNumber('ticketNumber');
 });
 
 Route::group([
