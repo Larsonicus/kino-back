@@ -15,11 +15,9 @@ class HallSession extends Model
         'end_time',
     ];
 
-    protected $dates = [
-        'start_time',
-        'end_time',
-        'created_at',
-        'updated_at',
+    protected $casts = [
+        'start_time' => 'datetime',
+        'end_time' => 'datetime',
     ];
 
     public function hallSchedule()
