@@ -16,6 +16,7 @@
 
 ## Документация и задачи
 
+- [Видение продукта](docs/01-planning/vision.md)
 - [Доска Jira `KINO`](https://kino-study.atlassian.net/jira/software/projects/KINO/boards/34)
 - [Пространство Confluence `KINO`](https://kino-study.atlassian.net/wiki/spaces/KINO/overview)
 - [Паспорт проекта](https://kino-study.atlassian.net/wiki/spaces/KINO/pages/4030465)
