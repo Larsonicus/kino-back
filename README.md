@@ -20,6 +20,14 @@
 - [Доска Jira `KINO`](https://kino-study.atlassian.net/jira/software/projects/KINO/boards/34)
 - [Пространство Confluence `KINO`](https://kino-study.atlassian.net/wiki/spaces/KINO/overview)
 - [Паспорт проекта](https://kino-study.atlassian.net/wiki/spaces/KINO/pages/4030465)
+- [Карта историй](docs/01-planning/story-map.md)
+- [Бэклог и ссылки на истории](docs/01-planning/backlog.md)
+- [Истории и критерии приемки в Confluence](https://kino-study.atlassian.net/wiki/spaces/KINO/pages/3899405)
+- [Оценки трудоемкости](docs/01-planning/estimates.md)
+- [Приоритизация и состав MVP](docs/01-planning/prioritization.md)
+- [План выпуска и прогноз](docs/01-planning/release-plan.md)
+- [Процесс команды](docs/01-planning/process.md)
+- [Рабочее соглашение](docs/01-planning/team-agreement.md)
 
 ## Локальный запуск
 
